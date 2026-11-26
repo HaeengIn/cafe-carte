@@ -4,7 +4,7 @@ import "@styles/nav-bar.css";
 ---
 
 <nav class="navbar">
-  <a href="/" class="logo">
+  <a href="/" class="logo" data-astro-prefetch>
     <img
       width={93}
       height={50}
@@ -14,9 +14,17 @@ import "@styles/nav-bar.css";
     />
   </a>
   <div class="nav-menu">
-    <a href="/members">MEMBERS</a>
-    <a href="/sns">SNS</a>
-    <a href="/about">ABOUT</a>
-    <a href="/status">STATUS</a>
+    <a href="/members" data-astro-prefetch>
+      MEMBERS
+    </a>
+    <a href="/sns" data-astro-prefetch>
+      SNS
+    </a>
+    <a href="/about" data-astro-prefetch>
+      ABOUT
+    </a>
+    <a href="/status" data-astro-prefetch>
+      STATUS
+    </a>
   </div>
 </nav>

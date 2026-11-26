@@ -12,8 +12,11 @@ import "@styles/members/index.css";
     </div>
     <div class="member-profiles">
       {memberList.map((item) => (
-        <div class={`member-profile ${item.eng} fade-down`} data-member={item.eng}>
-          <a href={`/members/${item.eng}`}>
+        <div
+          class={`member-profile ${item.eng} fade-down`}
+          data-member={item.eng}
+        >
+          <a href={`/members/${item.eng}`} data-astro-prefetch>
             <img
               src={`${imgBucketUrl}/${item.eng}/profile.avif`}
               alt={`${item.kor} 프로필 이미지`}

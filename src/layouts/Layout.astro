@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { prefetch } from "astro:prefetch";
 import Navbar from "@components/Navbar.astro";
 import "@styles/reset.css";
 import "@styles/font.css";
@@ -7,6 +8,11 @@ import "@styles/global.css";
 import "@styles/scroll-animation.css";
 
 const { title } = Astro.props;
+
+prefetch("/members");
+prefetch("/sns");
+prefetch("/about");
+prefetch("/status");
 ---
 
 <html lang="ko">
