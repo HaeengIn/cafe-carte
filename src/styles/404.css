@@ -1,0 +1,45 @@
+@import url(/src/styles/variables.css);
+
+html {
+  background-color: var(--cafe-carte-background);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.back-button {
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  
+  background-color: var(--cafe-carte);
+  color: var(--cafe-carte-background);
+
+  border-style: none;
+  border-radius: 16px;
+}
+
+@media (min-width: 1025px) {
+  .content h1 {
+    font-size: 500%;
+    font-weight: 700;
+  }
+
+  .content h3 {
+    font-size: 300%;
+    font-weight: 500;
+  }
+
+  .back-button {
+    width: 240px;
+    height: 52px;
+  }
+}

@@ -1,0 +1,22 @@
+---
+import { imgBucketUrl } from "@/config";
+import Layout from "@layouts/Layout.astro";
+import "@styles/404.css";
+---
+
+<Layout title="404 | 카페 카르테">
+  <div class="content">
+    <h1>페이지를 찾을 수 없음</h1>
+    <h3>404 Not Found</h3>
+    <button class="back-button" type="button" id="backButton">
+      <img
+        src={`${imgBucketUrl}/global/backward-icon.avif`}
+        alt="뒤로가기 아이콘"
+        width={24}
+        height={24}
+      />
+      <span>이전 페이지로 이동</span>
+    </button>
+  </div>
+  <script src="@scripts/back-button.ts"></script>
+</Layout>
