@@ -25,6 +25,9 @@
       ],
       "@scripts/*": [
         "./src/scripts/*"
+      ],
+      "@data/*": [
+        "./src/data/*"
       ]
     },
     "jsx": "react-jsx",
