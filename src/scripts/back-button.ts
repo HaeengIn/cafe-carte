@@ -1,5 +1,3 @@
-const button = document.getElementById("backButton") as HTMLButtonElement;
-
 function goBack(): void {
   if (window.history.length > 1) {
     window.history.back();
@@ -8,4 +6,9 @@ function goBack(): void {
   }
 }
 
-button.addEventListener("click", goBack);
+document.addEventListener("astro:page-load", () => {
+  const button = document.getElementById(
+    "backButton",
+  ) as HTMLButtonElement | null;
+  button?.addEventListener("click", goBack);
+});
