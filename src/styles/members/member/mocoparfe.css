@@ -1,0 +1,256 @@
+.profile span.position b {
+  color: var(--mocoparfe);
+}
+
+.detail {
+  padding: 10px 0;
+  background-color: #efeeea;
+  font-size: 150%;
+}
+
+.detail-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail span.info {
+  margin: 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.favorite-song,
+.hobby {
+  margin: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.detail details {
+  width: fit-content;
+  margin: 10px auto 0;
+  width: 100%;
+}
+
+.detail summary {
+  list-style: none;
+  text-align: center;
+  cursor: pointer;
+  width: 100%;
+}
+
+.detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail details div.favorite-real-contents {
+  margin: 0 40px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  height: 0;
+  transition: height 0.4s ease;
+}
+
+.favorite-real-contents > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.favorite-real-contents > div > span:last-child {
+  width: 100%;
+  text-align: center;
+}
+
+.contents {
+  padding: 10px 0;
+  margin: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  text-align: center;
+}
+
+.contents .content-info {
+  font-size: 200%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contents .content-detail {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+}
+
+.contents span.content-value,
+.contents .non-percentage .content-detail {
+  font-size: 70%;
+}
+
+.contents .percentage {
+  display: flex;
+  flex-direction: column;
+}
+
+.contents .non-percentage {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.contents .percentageChart {
+  width: 30%;
+}
+
+.contents .percentageChart canvas {
+  display: block;
+  width: 100% !important;
+}
+
+.skills {
+  padding: 10px;
+  background-color: #efeeea;
+  font-size: 200%;
+  text-align: center;
+}
+
+.skills span {
+  display: flex;
+  justify-content: center;
+}
+
+.skills .skill-lists {
+  display: flex;
+  align-items: flex-start;
+}
+
+.skills .skill-lists .skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50%;
+}
+
+.skills .skill-lists .skill span {
+  font-size: 80%;
+}
+
+.parents {
+  margin: 0 40px;
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+}
+
+.parents .mama,
+.parents .papa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 320px) and (max-width: 480px) {
+  .profile .info h1 {
+    font-size: 170%;
+  }
+
+  .profile .info p,
+  .favorite-real-contents,
+  .skill-lists {
+    word-break: keep-all;
+  }
+
+  .debut-date-chzzk {
+    align-items: center;
+    gap: 4px;
+  }
+
+  .detail .info-detail {
+    justify-content: center;
+  }
+
+  .contents {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail span.info,
+  .detail span.favorite-song,
+  .detail span.hobby {
+    margin: 10px 20px;
+    text-align: center;
+  }
+
+  .contents {
+    margin: 0 20px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contents .content-info {
+    font-size: 150%;
+    text-align: center;
+  }
+
+  .contents .content-detail {
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .contents .percentage,
+  .contents .non-percentage {
+    width: 100%;
+  }
+
+  .contents .percentageChart {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto 0;
+    margin-bottom: 10px;
+  }
+
+  .skills {
+    font-size: 150%;
+  }
+
+  .skills .skill-lists {
+    flex-direction: column;
+  }
+
+  .skills .skill-lists .skill {
+    width: 100%;
+  }
+
+  .parents {
+    margin: 0 20px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mama,
+  .papa {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
