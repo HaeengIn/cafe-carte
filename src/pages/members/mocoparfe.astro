@@ -1,0 +1,50 @@
+---
+import MemberLayout from "@/layouts/MemberLayout.astro";
+import "@styles/members/member/mocoparfe.css";
+import data from "@data/mocoparfe.json";
+---
+
+<MemberLayout member="mocoparfe" title="모코 파르페 | 카페 카르테">
+  <div slot="other_info">
+    <div class="contents">
+      <div class="content-info fade-right">
+        <b>[ 콘텐츠 ]</b>
+        <div class="content-detail">
+          <div class="percentage">
+            {data["contents"]["percentage"].map((item) => (
+              <span>
+                {item.label}: {item.value}%
+              </span>
+            ))}
+          </div>
+          <div class="non-percentage">
+            {data["contents"]["non_percentage"].map((item) => (
+              <>
+                <span class="content-name">{item.name}</span>
+                <span class="content-value">{item.detail}</span>
+              </>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="percentageChart">
+        <canvas class="fade-left" id="percentageChart"></canvas>
+      </div>
+    </div>
+    <div class="skills">
+      <span class="fade-down">
+        <b>[ 스킬 ]</b>
+      </span>
+      <div class="skill-lists fade-down">
+        {data["skills"].map((item) => (
+          <div class="skill">
+            <b>{item.name}</b>
+            <span set:html={item.detail} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="@scripts/mocoparfe.ts"></script>
+  </div>
+</MemberLayout>
