@@ -4,8 +4,7 @@ import Layout from "./Layout.astro";
 import { imgBucketUrl } from "@/config";
 
 const { title, member } = Astro.props;
-const dataPath: string = `/src/data/${member}.json`;
-const { default: data } = await import(dataPath);
+const { default: data } = await import(`../data/${member}.json`);
 ---
 
 <Layout title={title}>
