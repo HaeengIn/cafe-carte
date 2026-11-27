@@ -11,6 +11,7 @@
   margin: 40px 40px 0 40px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
   font-size: 300%;
 }
 
@@ -18,7 +19,8 @@
   margin: 0;
 }
 
-.profile span h1 {
+.profile span h1,
+.profile span h5 {
   line-height: 1;
   margin: 0;
   height: auto;
@@ -55,6 +57,12 @@
   white-space: nowrap;
 }
 
+.debut-date-chzzk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
 .profile span.debut-date a.chzzk {
   text-decoration: none;
   color: #00ffa3;
@@ -65,6 +73,14 @@
 
 .profile span.position {
   font-size: 70%;
+
+  display: flex;
+  gap: 12px;
+}
+
+.info-detail {
+  min-width: 100%;
+  display: flex;
 }
 
 details {
