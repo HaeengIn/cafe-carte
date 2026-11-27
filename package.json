@@ -16,13 +16,15 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.12",
     "@astrojs/react": "^7.1.9",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.12",
     "chart.js": "^4.6.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "eslint": "^10.15.0",
