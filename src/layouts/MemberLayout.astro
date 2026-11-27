@@ -4,8 +4,8 @@ import Layout from "./Layout.astro";
 import { imgBucketUrl } from "@/config";
 
 const { title, member } = Astro.props;
-
-const { default: data } = await import(`../../public/${member}.json`);
+const dataPath: string = `/src/data/${member}.json`;
+const { default: data } = await import(dataPath);
 ---
 
 <Layout title={title}>
@@ -25,7 +25,7 @@ const { default: data } = await import(`../../public/${member}.json`);
     <div class="image-wrapper">
       <span class="debut-date fade-left">
         <span>[ 데뷔일 ]</span>
-        <span>
+        <span class="debut-date-chzzk">
           {data.debut_date} on{" "}
           <a
             class="chzzk"
@@ -52,19 +52,19 @@ const { default: data } = await import(`../../public/${member}.json`);
       <>
         <div class="detail-main">
           <span class="info fade-right">
-            <span>
+            <span class="info-detail">
               <b>나이</b>: {data.age}
             </span>
-            <span>
+            <span class="info-detail">
               <b>키</b>: {data.height}
             </span>
-            <span>
+            <span class="info-detail">
               <b>몸무게</b>: {data.weight}
             </span>
-            <span>
+            <span class="info-detail">
               <b>생일</b>: {data.birthday}
             </span>
-            <span>
+            <span class="info-detail">
               <b>MBTI</b>: {data.mbti}
             </span>
           </span>
@@ -121,29 +121,29 @@ const { default: data } = await import(`../../public/${member}.json`);
     {data.en_lowercase !== "mocoparfe" && data.en_lowercase !== "hanseorin" && (
       <>
         <span class="info fade-right">
-          <span>
+          <span class="info-detail">
             <b>나이</b>: <Fragment set:html={data.age} />
           </span>
-          <span>
+          <span class="info-detail">
             <b>키</b>: {data.height}
           </span>
-          <span>
+          <span class="info-detail">
             <b>몸무게</b>: {data.weight}
           </span>
-          <span>
+          <span class="info-detail">
             <b>생일</b>: {data.birthday}
           </span>
           {data.en_lowercase === "uuhee" && (
-            <span>
+            <span class="info-detail">
               <b>MBTI</b>: {data.mbti}
             </span>
           )}
           {data.en_lowercase === "aerusolstice" && (
             <>
-              <span>
+              <span class="info-detail">
                 <b>MBTI</b>: {data.mbti}
               </span>
-              <span>
+              <span class="info-detail">
                 <b>퍼스널 컬러</b>:{" "}
                 <span class="personal-color">{data.personal_color}</span>
               </span>
@@ -224,7 +224,7 @@ const { default: data } = await import(`../../public/${member}.json`);
           rel="noopener noreferrer"
         >
           <img
-            src={data.mama.profile}
+            src={data.parents.mama.profile}
             alt={`${data.ko} 마마 프로필 이미지`}
             width={400}
             height={400}
@@ -251,7 +251,7 @@ const { default: data } = await import(`../../public/${member}.json`);
         rel="noopener noreferrer"
       >
         <img
-          src={data.papa.profile}
+          src={data.parents.papa.profile}
           alt={`${data.ko} 파파 프로필 이미지`}
           width={400}
           height={400}
