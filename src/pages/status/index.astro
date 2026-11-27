@@ -66,9 +66,7 @@ import "@styles/status.css";
           <div class="availability-content">
             <h1 class="fade-right">{item.url}</h1>
             {item.status === 0 && (
-              <span class="unavailable fade-right">
-                ❎ Unavailable
-              </span>
+              <span class="unavailable fade-right">❎ Unavailable</span>
             )}
             {item.status === 1 && (
               <span class="styles.available fade-right">✅ Available</span>
@@ -81,22 +79,16 @@ import "@styles/status.css";
       </div>
     </details>
     <details>
-      <summary class="status-title">
-        [ Browser Compatibility Status ]
-      </summary>
+      <summary class="status-title">[ Browser Compatibility Status ]</summary>
       <div class="compatibility">
         {status["system"]["compatibility"].map((item) => (
           <div class="compatibility-content">
             <h1 class="fade-right">{item.engine}</h1>
             {item.status === 0 && (
-              <span class="uncompatible fade-right">
-                ❎ Uncompatible
-              </span>
+              <span class="uncompatible fade-right">❎ Uncompatible</span>
             )}
             {item.status === 1 && (
-              <span class="compatible fade-right">
-                ✅ Compatible
-              </span>
+              <span class="compatible fade-right">✅ Compatible</span>
             )}
             {item.status === 2 && (
               <span class="unknown fade-right">❓ Unknown</span>
