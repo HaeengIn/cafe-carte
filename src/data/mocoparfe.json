@@ -99,12 +99,14 @@
     "mama": {
       "role": "마마",
       "username": "atwomaru",
-      "url": "https://x.com/atwomaru"
+      "url": "https://x.com/atwomaru",
+      "profile": "https://static.cafe-carte.fans/img/parents/atwomaru.avif"
     },
     "papa": {
       "role": "파파",
       "username": "dohaonya",
-      "url": "https://dohaonyakr.carrd.co"
+      "url": "https://dohaonyakr.carrd.co",
+      "profile": "https://static.cafe-carte.fans/img/parents/dohaonya.avif"
     }
   }
 }
