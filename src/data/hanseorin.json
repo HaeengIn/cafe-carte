@@ -1,4 +1,7 @@
 {
+  "ko": "한서린",
+  "en_lowercase": "hanseorin",
+  "en_uppercase": "Han Seo Rin",
   "chzzk": "https://chzzk.naver.com/d83adb241f93618891f71e852bf9c541",
   "age": "알 수 없음",
   "height": "168cm",
@@ -68,17 +71,20 @@
     "mama_1": {
       "role": "마마",
       "username": "HAZE",
-      "url": "https://x.com/7H4ZE"
+      "url": "https://x.com/7H4ZE",
+      "profile": "https://static.cafe-carte.fans/img/parents/HAZE.avif"
     },
     "mama_2": {
       "role": "마마",
       "username": "TWILLIT",
-      "url": "https://x.com/TWILLIT_studio_"
+      "url": "https://x.com/TWILLIT_studio_",
+      "profile": "https://static.cafe-carte.fans/img/parents/TWILLIT.avif"
     },
     "papa": {
       "role": "파파",
       "username": "Grempa_Live2D",
-      "url": "https://x.com/grempa_rigging"
+      "url": "https://x.com/grempa_rigging",
+      "profile": "https://static.cafe-carte.fans/img/parents/Grempa_Live2D.avif"
     }
   }
 }
