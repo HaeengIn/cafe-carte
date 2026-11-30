@@ -1,0 +1,200 @@
+.profile span.position b {
+  color: var(--hanseorin);
+}
+
+.detail {
+  padding: 10px 0;
+  background-color: #efeeea;
+  font-size: 150%;
+}
+
+.detail-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail span.info {
+  margin: 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail span.favorites,
+.detail span.dislikes {
+  margin: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.detail details {
+  width: fit-content;
+  margin: 10px auto 0;
+  width: 100%;
+}
+
+.detail summary {
+  list-style: none;
+  text-align: center;
+  cursor: pointer;
+  width: 100%;
+}
+
+.detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail details div.favorite-real-contents {
+  margin: 0 40px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  height: 0;
+  transition: height 0.4s ease;
+}
+
+.favorite-real-contents > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.favorite-real-contents > div > span:last-child {
+  width: 100%;
+  text-align: center;
+}
+
+.content-container {
+  padding: 10px 0;
+  margin: 0 40px;
+  display: flex;
+  justify-content: center;
+  gap: 200px;
+}
+
+.contents {
+  font-size: 150%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dream {
+  padding: 10px 40px;
+  background-color: #efeeea;
+  font-size: 150%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dream-contents {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.sns {
+  margin: 0 40px;
+  padding: 10px 0;
+  font-size: 150%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 200px;
+}
+
+.sns .ohsimark,
+.sns .hashtag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.parents {
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+
+  background-color: #efeeea;
+}
+
+.parents .mama-1,
+.parents .mama-2,
+.parents .papa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  width: 250px;
+}
+
+@media (min-width: 320px) and (max-width: 480px) {
+  .content-container,
+  .sns {
+    margin: 0 20px;
+    gap: 24px;
+  }
+
+  .contents,
+  .ohsimark,
+  .hashtag {
+    width: 50%;
+  }
+
+  .parents {
+    align-items: center;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .profile {
+    align-items: center;
+  }
+
+  .detail-main {
+    flex-direction: row;
+
+    .info, .favorites, .dislikes {
+      width: 33%;
+    }
+
+    .info-detail {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .detail span.favorites,
+  .detail span.dislikes {
+    margin: 10px 20px;
+    text-align: center;
+  }
+
+  .contents-container {
+    margin: 0 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px !important;
+  }
+
+  .parents {
+    align-items: center;
+  }
+
+  .mama-1,
+  .mama-2,
+  .papa {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

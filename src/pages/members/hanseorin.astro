@@ -1,0 +1,40 @@
+---
+import MemberLayout from "@/layouts/MemberLayout.astro";
+import data from "@data/hanseorin.json";
+import "@styles/members/member/hanseorin.css";
+---
+
+<MemberLayout member="hanseorin" title="한서린 | 카페 카르테">
+  <div slot="other_info">
+    <div class="content-container">
+      {Object.values(data["contents"]).map((items) => (
+        <div class="contents fade-down">
+          <b>[ {items.name} ]</b>
+          {items["content"].map((item) => (
+            <span>{item}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="dream">
+      <b class="fade-down">[ 목표 ]</b>
+      <div class="dream-contents fade-down">
+        {data["dream"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </div>
+    <div class="sns">
+      <div class="ohsimark fade-right">
+        <b>[ 오시마크 ]</b>
+        <span>{data["sns"]["ohsimark"]}</span>
+      </div>
+      <div class="hashtag fade-left">
+        <b>[ 해시태그 ]</b>
+        {data["sns"]["hashtag"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</MemberLayout>
