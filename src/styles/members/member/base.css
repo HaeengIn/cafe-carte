@@ -115,6 +115,31 @@ details {
   border-radius: 30%;
 }
 
+@media (min-width: 320px) and (max-width: 480px) {
+  .profile .info h1 {
+    font-size: 170%;
+  }
+
+  .debut-date-chzzk {
+    align-items: center;
+    gap: 4px;
+  }
+
+  .position {
+    display: flex;
+    justify-content: center;
+  }
+
+  .detail .info-detail {
+    justify-content: center;
+  }
+
+  .parents {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
 /* Mobile compatibility */
 @media (max-width: 768px) {
   /* Base CSS for profile div */
@@ -126,6 +151,13 @@ details {
     margin: 20px;
     font-size: 220%;
     text-align: center;
+    
+    justify-content: center;
+  }
+
+  .position {
+    display: flex;
+    justify-content: center;
   }
 
   .image-wrapper {
@@ -154,7 +186,23 @@ details {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%);
   }
 
+  /* Base CSS for detail div */
+  .detail-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail span.info {
+    margin: 10px 20px;
+    text-align: center;
+  }
+
   /* Base CSS for parents div */
+  .parents {
+    flex-direction: column;
+    align-items: center;
+  }
+
   .profile-image img {
     width: min(70%, 250px);
   }
