@@ -10,4 +10,7 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: "viewport",
   },
+  experimental: {
+    clientPrerender: true,
+  }
 });
