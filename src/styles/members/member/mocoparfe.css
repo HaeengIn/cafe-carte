@@ -164,37 +164,12 @@
 }
 
 @media (min-width: 320px) and (max-width: 480px) {
-  .profile .info h1 {
-    font-size: 170%;
-  }
-
-  .profile .info p,
-  .favorite-real-contents,
-  .skill-lists {
-    word-break: keep-all;
-  }
-
-  .debut-date-chzzk {
-    align-items: center;
-    gap: 4px;
-  }
-
-  .detail .info-detail {
-    justify-content: center;
-  }
-
   .contents {
     gap: 20px;
   }
 }
 
 @media (max-width: 768px) {
-  .detail-main {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .detail span.info,
   .detail span.favorite-song,
   .detail span.hobby {
     margin: 10px 20px;
@@ -240,12 +215,6 @@
 
   .skills .skill-lists .skill {
     width: 100%;
-  }
-
-  .parents {
-    margin: 0 20px;
-    flex-direction: column;
-    align-items: center;
   }
 
   .mama,
