@@ -3,7 +3,7 @@ import { imgBucketUrl } from "../config";
 import "@styles/fanding.css";
 
 const FANDING_IMAGES = Array.from(
-  { length: 7 },
+  { length: 8 },
   (_, i) => `${imgBucketUrl}/cafe-carte/fanding/${i + 1}.jpg`,
 );
 
@@ -34,9 +34,9 @@ const slides = FANDING_IMAGES.map((src, index) => {
       width="48"
       height="48"
     />
-    <h1>팬딩 - Fanding</h1>
+    <h1>Fanding</h1>
   </span>
-  <h3 class="desc fade-down">카페 카르테의 굿즈를 만나는 유일한 방법</h3>
+  <h3 class="desc fade-down">카페 카르테의 굿즈를 만나보세요</h3>
   <div class="fanding-carousel fade-down">
     <div class="fanding-carousel-viewport">
       {slides.map((slide) => (
