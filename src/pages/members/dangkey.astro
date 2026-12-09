@@ -1,0 +1,40 @@
+---
+import MemberLayout from "@layouts/MemberLayout.astro";
+import data from "../../data/dangkey.json";
+import "@styles/members/member/dangkey.css";
+---
+
+<MemberLayout member="dangkey" title="댕키 | 카페 카르테">
+  <div slot="personal_details">
+    <span class="favorites fade-down">
+      <b>[ 집에서 가져온 것 ]</b>
+      <div class="favorites-content">
+        {data["favorite"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </span>
+    <span class="dislikes fade-left">
+      <b>[ 싫어하는 것 ]</b>
+      <div class="dislikes-content">
+        {data["dislikes"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </span>
+  </div>
+  <div slot="other_info">
+    <div class="sns">
+      <div class="ohsimark fade-right">
+        <b>[ 오시마크 ]</b>
+        <span>{data["ohsimark"]}</span>
+      </div>
+      <div class="hashtag fade-left">
+        <b>[ 해시태그 ]</b>
+        {data["hashtag"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</MemberLayout>
