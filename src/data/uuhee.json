@@ -1,4 +1,7 @@
 {
+  "ko": "유우희",
+  "en_lowercase": "uuhee",
+  "en_uppercase": "Uu Hee",
   "chzzk": "https://chzzk.naver.com/f794bcbf2cbab8f252b8e47d3c6e7fdf",
   "age": "2026세",
   "height": "155cm",
@@ -19,11 +22,13 @@
   "parents": {
     "mama": {
       "username": "sake_dong",
-      "url": "https://x.com/sake_dong"
+      "url": "https://x.com/sake_dong",
+      "profile": "https://static.cafe-carte.fans/img/parents/sake_dong.avif"
     },
     "papa": {
       "username": "grempa_rigging",
-      "url": "https://x.com/grempa_rigging"
+      "url": "https://x.com/grempa_rigging",
+      "profile": "https://static.cafe-carte.fans/img/parents/Grempa_Live2D.avif"
     }
   },
   "hashtag": ["#Uhee_daily", "#Uhee_art", "#Uhee_clip"]

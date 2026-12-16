@@ -1,0 +1,149 @@
+.detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  background-color: var(--cafe-carte-background);
+
+  padding: 10px 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.detail .info,
+.favorites,
+.dislikes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.personal-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.confident {
+  margin: 0 40px;
+  padding: 10px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.confident .confidents,
+.confident .non-confidents {
+  display: flex;
+  flex-direction: column;
+}
+
+.goal {
+  background-color: var(--cafe-carte-background);
+
+  padding: 10px 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.goal span.goal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sns {
+  margin: 0 40px;
+  padding: 10px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.sns .ohsimark,
+.sns .hashtag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.parents {
+  background-color: var(--cafe-carte-background);
+
+  padding: 10px 40px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+}
+
+.parents .mama,
+.parents .papa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 320px) {
+  .position {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px !important;
+  }
+
+  .debut-date-chzzk {
+    align-items: center;
+  }
+
+  .detail,
+  .personal-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .confident,
+  .sns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 480px) {
+  .detail,
+  .personal-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .profile {
+    align-items: center;
+  }
+
+  .debut-date-chzzk {
+    align-items: center;
+  }
+}
