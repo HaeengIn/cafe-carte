@@ -36,7 +36,7 @@
   text-align: center;
 }
 
-.sns {
+.ohsi-info {
   margin: 0 40px;
   padding: 10px 0;
 
@@ -48,8 +48,8 @@
   font-size: 150%;
 }
 
-.sns .ohsimark,
-.sns .hashtag {
+.ohsi-info .ohsimark,
+.ohsi-info .hashtag {
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -78,7 +78,7 @@
     gap: 0px !important;
   }
 
-  .sns {
+  .ohsi-info {
     display: flex;
     flex-direction: column;
     gap: 8px;
