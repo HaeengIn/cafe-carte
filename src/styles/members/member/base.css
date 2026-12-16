@@ -1,4 +1,4 @@
-@import url(../../variables.css);
+@import url(/src/styles/variables.css);
 
 /* Base CSS for profile div */
 .profile {
@@ -135,8 +135,8 @@ details {
   }
 
   .parents {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: column !important;
+    align-items: center !important;
   }
 }
 
@@ -151,7 +151,7 @@ details {
     margin: 20px;
     font-size: 220%;
     text-align: center;
-    
+
     justify-content: center;
   }
 
@@ -199,8 +199,8 @@ details {
 
   /* Base CSS for parents div */
   .parents {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: column !important;
+    align-items: center !important;
   }
 
   .profile-image img {
