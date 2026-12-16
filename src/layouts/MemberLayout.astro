@@ -121,7 +121,8 @@ const { default: data } = await import(`../data/${member}.json`);
       <>
         <span class="info fade-right">
           <span class="info-detail">
-            <b>나이</b>: <Fragment set:html={data.age} />
+            <b>나이</b>:&nbsp;
+            <Fragment set:html={data.age} />
           </span>
           <span class="info-detail">
             <b>키</b>: {data.height}
@@ -143,8 +144,15 @@ const { default: data } = await import(`../data/${member}.json`);
                 <b>MBTI</b>: {data.mbti}
               </span>
               <span class="info-detail">
-                <b>퍼스널 컬러</b>:{" "}
-                <span class="personal-color">{data.personal_color}</span>
+                <b>퍼스널 컬러</b>:&nbsp;
+                <a
+                  class="personal-color-link"
+                  href="https://x.com/search?q=%23PAINTaeru&f=live"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="personal-color">{data.personal_color}</span>
+                </a>
               </span>
             </>
           )}

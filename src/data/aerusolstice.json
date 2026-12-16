@@ -1,4 +1,7 @@
 {
+  "ko": "에루 솔스티스",
+  "en_lowercase": "aerusolstice",
+  "en_uppercase": "Aeru Solstice",
   "chzzk": "https://chzzk.naver.com/1bacd9d540012f7cf0c77fa968b47394",
   "nickname": "솔에루",
   "age": "<del class=\"age\">숙녀의 나이를 알려고 하지 마세요!</del>",
@@ -8,7 +11,7 @@
   "mbti": "NPYJ",
   "personal_color": "#fde498",
   "race": "북부대공 막내딸",
-  "story": "검으로 나라를 수호하는 솔스티스 가문의 막내딸 에루 솔스티스.<br>가문의 뜻을 어기고 홀로 총기를 사용하다 들켜 가문에서 쫓겨나게 되었다.<br>길을 잃은 에루는 카페 카르테의 문과 마주친다.",
+  "story": "검으로 나라를 수호하는 솔스티스 가문의 막내딸 에루 솔스티스.<br>가문의 뜻을 어기고 총기를 사용하다 들켜 쫓겨나게 되었다.<br>그렇게 길을 잃은 에루는 카페 카르테의 문과 마주친다.",
   "position": "서빙",
   "debut_date": "26.07.23 (목) 18:00",
   "favorites": ["잠", "노래", "게임", "디저트", "뻐꾸"],
@@ -21,23 +24,13 @@
     "broadcast_clip": "#aeruONLINE",
     "fan_art": "#PAINTaeru"
   },
-  "parents": {
-    "mama": {
-      "username": "Spe_531",
-      "url": "https://x.com/Spe_531"
-    },
-    "papa": {
-      "username": "Machi_0330",
-      "url": "https://www.machilive2d.com/ko"
-    }
-  },
   "want_to_do": [
     "노래 방송",
     "요리 방송",
     "브이로그",
     "에루한테 알려줘",
     "에루가 알려줄게",
-    "<b><에루의 남자친구가 되려면> 강의</b>",
+    "<b class=\"rainbow\"><에루의 남자친구가 되려면> 강의</b>",
     "VR 컨텐츠"
   ],
   "goal": [
@@ -49,5 +42,17 @@
     "실력+이름 알리기",
     "역조공",
     "3D 콘서트 & 팬미팅"
-  ]
+  ],
+  "parents": {
+    "mama": {
+      "username": "Spe_531",
+      "url": "https://x.com/Spe_531",
+      "profile": "https://static.cafe-carte.fans/img/parents/spe.avif"
+    },
+    "papa": {
+      "username": "Machi_0330",
+      "url": "https://www.machilive2d.com/ko",
+      "profile": "https://static.cafe-carte.fans/img/parents/Machi_0330.avif"
+    }
+  }
 }

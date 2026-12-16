@@ -1,0 +1,72 @@
+---
+import MemberLayout from "@layouts/MemberLayout.astro";
+import data from "@data/aerusolstice.json";
+import "@styles/members/member/aerusolstice.css";
+---
+
+<MemberLayout title="에루 솔스티스 | 카페 카르테" member="aerusolstice">
+  <div class="personal-details" slot="personal_details">
+    <span class="favorites fade-down">
+      <b>[ 좋아하는 것 ]</b>
+      {data["favorites"].map((item) => (
+        <span>{item}</span>
+      ))}
+    </span>
+    <span class="dislikes fade-left">
+      <b>[ 싫어하는 것 ]</b>
+      {data["dislikes"].map((item) => (
+        <span>{item}</span>
+      ))}
+    </span>
+  </div>
+  <div slot="other_info">
+    <div class="traits">
+      <span class="good-at fade-right">
+        <b>[ 잘하는 것 ]</b>
+        {data["good_at"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </span>
+      <span class="bad-at fade-left">
+        <b>[ 못하는 것 ]</b>
+        {data["bad_at"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </span>
+    </div>
+    <div class="goals">
+      <div class="want-to-do fade-right">
+        <b>[ 하고 싶은 것 ]</b>
+        {data["want_to_do"].map((item) => (
+          <span set:html={item} />
+        ))}
+      </div>
+      <div class="goal fade-left">
+        <b>[ 목표 ]</b>
+        {data["goal"].map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </div>
+    <div class="ohsi-info">
+      <span class="ohsimark fade-right">
+        <b>[ 오시마크 ]</b>
+        <span>{data["ohsimark"]}</span>
+      </span>
+      <span class="hashtag fade-left">
+        <b>[ 해시태그 ]</b>
+        <div>
+          <span class="hashtag-content">
+            <b>보고 싶을 때:</b>{data["hashtag"]["when_missed"]}
+          </span>
+          <span class="hashtag-content">
+            <b>방송 클립:</b>{data["hashtag"]["broadcast_clip"]}
+          </span>
+          <span class="hashtag-content">
+            <b>팬아트:</b>{data["hashtag"]["fan_art"]}
+          </span>
+        </div>
+      </span>
+    </div>
+  </div>
+</MemberLayout>
