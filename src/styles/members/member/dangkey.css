@@ -74,61 +74,51 @@
 }
 
 @media (max-width: 320px) {
-  .detail {
-    gap: 0px !important;
+  .debut-date-chzzk {
+    align-items: center;
+  }
+
+  .detail,
+  .personal-details {
+    flex-direction: column;
+  }
+
+  .detail .info,
+  .personal-details,
+  .favorites-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   .ohsi-info {
-    display: flex;
     flex-direction: column;
     gap: 8px;
-  }
-
-  .ohsimark,
-  .hashtag {
-    display: flex;
-    align-items: center;
   }
 }
 
 @media (min-width: 321px) and (max-width: 480px) {
-  .detail {
-    gap: 0px !important;
+  .detail,
+  .personal-details {
+    flex-direction: column;
+  }
+
+  .detail .info,
+  .personal-details,
+  .favorites-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
   }
 }
 
 @media (min-width: 481px) and (max-width: 768px) {
-  .debut-date-chzzk {
-    align-items: center;
-  }
-  .detail {
-    padding: 10px 20px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-  }
-
-  .detail .info,
-  .detail .favorites,
-  .detail .dislikes {
-    width: 100%;
-  }
-
+  .detail,
   .personal-details {
-    display: flex;
     flex-direction: column;
   }
 
-  .parents {
-    margin: 0;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .mama,
-  .papa {
+  .detail .info {
     width: 100%;
-    margin-bottom: 10px;
   }
 }
