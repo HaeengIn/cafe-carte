@@ -250,7 +250,7 @@ export const status: StatusConfig = {
       },
       {
         id: 8,
-        url: "/meet-us",
+        url: "/sns",
         status: 1,
       },
       {
