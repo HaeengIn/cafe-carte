@@ -132,6 +132,7 @@ details {
 
   .detail .info-detail {
     justify-content: center;
+    align-items: center;
   }
 
   .parents {
@@ -195,6 +196,8 @@ details {
   .detail span.info {
     margin: 10px 20px;
     text-align: center;
+    align-items: center;
+    justify-content: center;
   }
 
   /* Base CSS for parents div */
