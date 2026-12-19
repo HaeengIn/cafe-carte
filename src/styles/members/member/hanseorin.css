@@ -164,7 +164,9 @@
   .detail-main {
     flex-direction: row;
 
-    .info, .favorites, .dislikes {
+    .info,
+    .favorites,
+    .dislikes {
       width: 33%;
     }
 
