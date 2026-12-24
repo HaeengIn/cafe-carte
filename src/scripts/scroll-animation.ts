@@ -75,7 +75,8 @@ const Initialize = () => {
   });
 };
 
-document.addEventListener("astro:page-load", Initialize);
+Initialize();
+document.addEventListener("astro:after-swap", Initialize);
 
 document.addEventListener("astro:before-swap", () => {
   intersectionObserver?.disconnect();
