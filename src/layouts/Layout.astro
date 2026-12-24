@@ -7,12 +7,32 @@ import "@styles/font.css";
 import "@styles/global.css";
 import "@styles/scroll-animation.css";
 
-const { title } = Astro.props;
-
 prefetch("/members");
 prefetch("/sns");
 prefetch("/about");
 prefetch("/status");
+
+interface Props {
+  title: string;
+  url: string;
+  description: string;
+  image: string;
+  "image:alt": string;
+  "image:width": string;
+  "image:height": string;
+  canonical: string;
+}
+
+const {
+  title,
+  url,
+  description,
+  image,
+  "image:alt": imageAlt,
+  "image:width": imageWidth,
+  "image:height": imageHeight,
+  canonical,
+} = Astro.props;
 ---
 
 <html lang="ko">
@@ -22,6 +42,20 @@ prefetch("/status");
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{title}</title>
+
+    <link rel="canonical" href={canonical}>
+
+    <meta property="og:title" content={title}>
+    <meta property="og:url" content={url}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={image}>
+    <meta property="og:image:alt" content={imageAlt}>
+    <meta property="og:image:width" content={imageWidth}>
+    <meta property="og:image:height" content={imageHeight}>
+
+    <meta property="og:site_name" content="카페 카르테" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
 
     <ClientRouter />
   </head>
