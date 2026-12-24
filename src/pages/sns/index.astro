@@ -4,7 +4,11 @@ import Layout from "@/layouts/Layout.astro";
 import "@styles/sns.css";
 ---
 
-<Layout title="SNS | 카페 카르테">
+<Layout
+  title="SNS | 카페 카르테"
+  description="카페 카르테의 다양한 SNS를 방문하고 팔로우하세요."
+  url="https://cafe-carte.fans/sns"
+>
   <div class="background">
     <div class="members-banners">
       {memberList.map((item) => (
