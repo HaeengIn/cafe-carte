@@ -105,19 +105,31 @@
 }
 
 .rainbow {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #ff0000;
-  animation: hue-cycle 1s linear infinite;
-  text-shadow: #000000 0 0 2px;
+  animation: rainbow 4s linear infinite;
+  text-shadow: #000000 0 0 4px;
 }
 
-@keyframes hue-cycle {
+@keyframes rainbow {
   0% {
-    filter: hue-rotate(0deg);
+    color: rgb(255, 0, 0);
+  }
+  16.66% {
+    color: rgb(255, 255, 0);
+  }
+  33.33% {
+    color: rgb(0, 255, 0);
+  }
+  50% {
+    color: rgb(0, 255, 255);
+  }
+  66.66% {
+    color: rgb(0, 0, 255);
+  }
+  83.33% {
+    color: rgb(255, 0, 255);
   }
   100% {
-    filter: hue-rotate(360deg);
+    color: rgb(255, 0, 0);
   }
 }
 
