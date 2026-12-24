@@ -3,11 +3,19 @@ import "@styles/members/member/base.css";
 import Layout from "./Layout.astro";
 import { imgBucketUrl } from "@/config";
 
-const { title, member } = Astro.props;
+interface Props {
+  member: string;
+}
+
+const { member } = Astro.props;
 const { default: data } = await import(`../data/${member}.json`);
 ---
 
-<Layout title={title}>
+<Layout
+  title={`${data.ko} | 카페 카르테`}
+  description={`카페 카르테의 ${data.position}, ${data.ko}에 대해 알아보세요.`}
+  url={`https://cafe-carte.fans/members/${member}`}
+>
   <div class="profile">
     <span class="info fade-right">
       <p>{data.race}</p>
