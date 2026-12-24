@@ -3,14 +3,14 @@
 const baseBucketUrl: string = "https://static.cafe-carte.fans";
 
 /**
- * 반환하는 값: https://static.cafe-carte.fans/img
  * @type string
+ * @returns https://static.cafe-carte.fans/img
  */
 export const imgBucketUrl: string = `${baseBucketUrl}/img`;
 
 /**
- * 반환하는 값: https://static.cafe-carte.fans/favicon
  * @type string
+ * @returns https://static.cafe-carte.fans/favicon
  */
 export const faviconBucketUrl: string = `${baseBucketUrl}/favicon`;
 
