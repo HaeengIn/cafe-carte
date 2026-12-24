@@ -8,31 +8,44 @@ interface PercentageItem {
 }
 
 const percentage: PercentageItem[] = data.contents.percentage;
-const canvas = document.getElementById("percentageChart") as HTMLCanvasElement;
+let chart: Chart<"pie", number[], string> | undefined;
 
-new Chart(canvas, {
-  type: "pie",
-  data: {
-    labels: percentage.map((item) => item.label),
-    datasets: [
-      {
-        data: percentage.map((item) => item.value),
-        backgroundColor: ["#fba7d2", "#ffaabe", "#ffb4a3", "#ffc687"],
-      },
-    ],
-  },
-  options: {
-    responsive: true,
-    plugins: {
-      legend: {
-        display: false,
-      },
-      tooltip: {
-        callbacks: {
-          label: (context: TooltipItem<"pie">) =>
-            `${context.label}: ${context.raw}%`,
+document.addEventListener("astro:page-load", () => {
+  const canvas = document.getElementById(
+    "percentageChart",
+  ) as HTMLCanvasElement | null;
+
+  if (!canvas) return;
+
+  chart = new Chart(canvas, {
+    type: "pie",
+    data: {
+      labels: percentage.map((item) => item.label),
+      datasets: [
+        {
+          data: percentage.map((item) => item.value),
+          backgroundColor: ["#fba7d2", "#ffaabe", "#ffb4a3", "#ffc687"],
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false,
+        },
+        tooltip: {
+          callbacks: {
+            label: (context: TooltipItem<"pie">) =>
+              `${context.label}: ${context.raw}%`,
+          },
         },
       },
     },
-  },
+  });
+});
+
+document.addEventListener("astro:before-swap", () => {
+  chart?.destroy();
+  chart = undefined;
 });
