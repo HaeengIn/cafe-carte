@@ -1,43 +1,62 @@
-# Astro Starter Kit: Minimal
+# 카페 카르테 | Cafe Carte
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+본 리포지토리는 [에스에이엠지엔터테인먼트](https://samg.net)의 브랜드인 [트윌릿 스튜디오](https://x.com/Twillit_studio_) 소속 3D 버추얼 그룹 카페 카르테(Cafe Carte)의 비공식 팬 웹사이트 프로젝트입니다.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 설치
 
-## 🚀 Project Structure
+1. 프로젝트를 클론합니다.
 
-Inside of your Astro project, you'll see the following folders and files:
+   ```bash
+   git clone https://github.com/HaeengIn/cafe-carte.git
+   ```
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+2. 프로젝트 의존성을 설치합니다.
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 로컬 서버 실행
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+본 프로젝트는 Astro 프로젝트로, pnpm을 이용하여 로컬 서버를 실행합니다.
 
-Any static assets, like images, can be placed in the `public/` directory.
+- 프로덕션 서버 실행
 
-## 🧞 Commands
+  ```bash
+  pnpm build && pnpm preview
+  ```
 
-All commands are run from the root of the project, from a terminal:
+- 개발 서버 실행
+  ```bash
+  pnpm dev
+  ```
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+프로덕션 서버는 실제 배포 환경에서 사용하며, 로컬 개발 시에는 개발 서버를 실행해주세요.
 
-## 👀 Want to learn more?
+## 주의사항
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- 본 프로젝트는 [deprecated 폴더](./deprecated/) 내에 FastAPI와 Next.js를 사용할 당시에 작성된 파일들이 있습니다.
+
+  **기존 파일의 보존을 위해 해당 폴더를 삭제하지 마세요.**
+
+- TypeScript는 `7.0.2` 버전 이상을 사용해야 하며, IDE에서도 해당 버전을 사용해주세요.
+
+- 코드 린터로 ESLint `10.15.0` 버전을 사용해주세요.
+
+- 코드 포맷터로 Prettier를 사용하며, 들여쓰기 간격은 공백 2칸으로 설정해주세요.
+
+## 라이센스
+
+본 프로젝트의 소스 코드 및 자체 제작 콘텐츠에는 기본적으로 **CC BY-NC-SA 4.0** 라이선스가 적용됩니다.
+
+단, 프로젝트에서 사용되는 이미지 등의 정적 파일 중 일부는 별도의 저작권자가 존재하며, 해당 파일에는 본 라이선스가 적용되지 않을 수 있습니다.
+
+## 문의
+
+본 프로젝트에 대해 궁금한 점이나 도움이 필요하다면 새로운 [Issue](https://github.com/HaeengIn/cafe-carte/issues)를 만들거나 [haeengin@gmail.com](mailto:haeengin@gmail.com)으로 메일을 보내주시기 바랍니다.
+
+### 새로운 Issue를 만들 때
+
+새로운 Issue를 만들 때 아래의 사항들을 모두 지켜주시기 바랍니다.
+
+- 라벨 지정: Issue의 성격에 맞는 라벨을 지정해주세요.
+- 유형 지정: Bug, Feature 등의 적절한 Issue 유형을 선택해주세요.
