@@ -5,6 +5,7 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://cafe-carte.fans",
   integrations: [react()],
   prefetch: {
     prefetchAll: true,
