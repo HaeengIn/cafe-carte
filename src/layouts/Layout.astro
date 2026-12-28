@@ -7,6 +7,7 @@ import "@styles/font.css";
 import "@styles/global.css";
 import "@styles/scroll-animation.css";
 
+// Interface for head settings
 interface Props {
   title: string;
   description: string;
@@ -20,6 +21,7 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
 <!doctype html>
 <html lang="ko">
   <head>
+    <!-- Meta settings -->
     <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,8 +32,10 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
 
+    <!-- Title of page -->
     <title>{title}</title>
 
+    <!-- Canonical setting -->
     <link rel="canonical" href={url} />
 
     <!-- Dynamic Open Graph settings -->
@@ -55,6 +59,7 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <meta name="twitter:site" content="@as_P_ra" />
     <meta name="theme-color" content="#efeeea" />
 
+    <!-- Favicon settings -->
     <link
       rel="icon"
       type="image/png"
@@ -75,13 +80,22 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <meta name="apple-mobile-web-app-title" content="카페 카르테" />
     <link rel="manifest" href={`${faviconBucketUrl}/site.webmanifest`} />
 
+    <!-- Page transition animation setting -->
     <ClientRouter />
   </head>
   <body>
+    <!-- Navigation bar -->
     <Navbar />
+
+    <!-- 
+      Main slot
+      Every contents (except navbar) show here
+    -->
     <main>
       <slot />
     </main>
+
+    <!-- Gloal script settings -->
     <script src="@scripts/scroll-animation.ts"></script>
     <script src="@scripts/details.ts"></script>
     <script src="@scripts/prefetch.ts"></script>

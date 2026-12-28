@@ -3,12 +3,13 @@ import "@styles/members/member/base.css";
 import Layout from "./Layout.astro";
 import { imgBucketUrl } from "@/config";
 
+// Interface for member attribute
 interface Props {
   member: string;
 }
 
 const { member } = Astro.props;
-const { default: data } = await import(`../data/${member}.json`);
+const { default: data } = await import(`../data/${member}.json`); // MUST USE RELATIVE PATH
 ---
 
 <Layout
@@ -16,7 +17,9 @@ const { default: data } = await import(`../data/${member}.json`);
   description={`카페 카르테의 ${data.position}, ${data.ko}에 대해 알아보세요.`}
   url={`https://cafe-carte.fans/members/${member}`}
 >
+  <!-- Global profile layout start -->
   <div class="profile">
+    <!-- Profile infoes -->
     <span class="info fade-right">
       <p>{data.race}</p>
       <h1 class={data.en_lowercase}>{data.ko}</h1>
@@ -29,7 +32,10 @@ const { default: data } = await import(`../data/${member}.json`);
         of Cafe Carte
       </span>
     </span>
+
+    <!-- Profile image division -->
     <div class="image-wrapper">
+      <!-- Debut date -->
       <span class="debut-date fade-left">
         <span>[ 데뷔일 ]</span>
         <span class="debut-date-chzzk">
@@ -44,6 +50,8 @@ const { default: data } = await import(`../data/${member}.json`);
           </a>
         </span>
       </span>
+
+      <!-- Profile image -->
       <img
         class="fade-left"
         src={`${imgBucketUrl}/${data.en_lowercase}/portrait.avif`}
@@ -53,7 +61,10 @@ const { default: data } = await import(`../data/${member}.json`);
       />
     </div>
   </div>
+  <!-- Global profile layout end -->
+  <!-- Global detail layout start -->
   <div class="detail">
+    <!-- Layout for Moco Parfe & Han Seo Rin -->
     {(data.en_lowercase === "mocoparfe" ||
       data.en_lowercase === "hanseorin") && (
       <>
@@ -125,6 +136,8 @@ const { default: data } = await import(`../data/${member}.json`);
         </details>
       </>
     )}
+
+    <!-- Layout for Dang Key & UuHee & Aeru Solstice -->
     {data.en_lowercase !== "mocoparfe" && data.en_lowercase !== "hanseorin" && (
       <>
         <span class="info fade-right">
@@ -146,6 +159,8 @@ const { default: data } = await import(`../data/${member}.json`);
               <b>MBTI</b>: {data.mbti}
             </span>
           )}
+
+          {/* Shows MBTI & Personal color for Aeru Solstice */}
           {data.en_lowercase === "aerusolstice" && (
             <>
               <span class="info-detail">
@@ -165,12 +180,19 @@ const { default: data } = await import(`../data/${member}.json`);
             </>
           )}
         </span>
+
+        {/* Slot other details of UuHee & Dang Key & Aeru Solstice */}
         <slot name="personal_details" />
       </>
     )}
   </div>
+
+  <!-- Slot for other infoes -->
   <slot name="other_info" />
+
+  <!-- Global parents layout start -->
   <div class="parents">
+    <!-- If member is Han Seo Rin: 2 Mama -->
     {data.en_lowercase === "hanseorin" && (
       <>
         <div class="mama-1 fade-right">
@@ -227,6 +249,8 @@ const { default: data } = await import(`../data/${member}.json`);
         </div>
       </>
     )}
+
+    <!-- If not Han Seo Rin: 1 Mama -->
     {data.en_lowercase !== "hanseorin" && (
       <div class="mama fade-right">
         <span class="role">
@@ -255,6 +279,8 @@ const { default: data } = await import(`../data/${member}.json`);
         </a>
       </div>
     )}
+
+    <!-- Papa layout -->
     <div class="papa fade-left">
       <span class="role">
         <b>[ 파파 ]</b>
@@ -278,4 +304,5 @@ const { default: data } = await import(`../data/${member}.json`);
       </a>
     </div>
   </div>
+  <!-- Global parents layout end -->
 </Layout>
