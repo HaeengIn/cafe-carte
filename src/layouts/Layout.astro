@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { title, description, url } = Astro.props;
+const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
 ---
 
 <!doctype html>
@@ -27,20 +28,26 @@ const { title, description, url } = Astro.props;
 
     <link rel="canonical" href={url} />
 
+    <!-- Dynamic Open Graph settings -->
     <meta property="og:title" content={title} />
     <meta property="og:url" content={url} />
     <meta property="og:description" content={description} />
-    <meta
-      property="og:image"
-      content="https://static.cafe-carte.fans/img/cafe-carte/banner.jpg"
-    />
+    <meta property="og:image" content={bannerImage} />
+
+    <!-- Static Open Graph settings -->
     <meta property="og:image:alt" content="카페 카르테 배너" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-
     <meta property="og:site_name" content="카페 카르테" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:type" content="website" />
+
+    <!-- X Card settings -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={bannerImage} />
+    <meta name="twitter:site" content="@as_P_ra" />
+    <meta name="theme-color" content="#efeeea" />
 
     <ClientRouter />
   </head>
