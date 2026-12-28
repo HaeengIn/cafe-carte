@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { faviconBucketUrl } from "@/config";
 import Navbar from "@components/Navbar.astro";
 import "@styles/reset.css";
 import "@styles/font.css";
@@ -23,6 +24,11 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="keywords" content="카페 카르테, Cafe Carte, 모코 파르페, 한서린, 댕키, 유우희, 에루 솔스티스, 팬사이트, TWILLIT STUDIO, 트윌릿">
+    <meta name="author" content="HaeengIn">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
 
     <title>{title}</title>
 
@@ -48,6 +54,26 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <meta name="twitter:image" content={bannerImage} />
     <meta name="twitter:site" content="@as_P_ra" />
     <meta name="theme-color" content="#efeeea" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href={`${faviconBucketUrl}/favicon-96x96.png`}
+      sizes="96x96"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${faviconBucketUrl}/favicon.svg`}
+    />
+    <link rel="shortcut icon" href={`${faviconBucketUrl}/favicon.ico`} />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href={`${faviconBucketUrl}/apple-touch-icon.png`}
+    />
+    <meta name="apple-mobile-web-app-title" content="카페 카르테" />
+    <link rel="manifest" href={`${faviconBucketUrl}/site.webmanifest`} />
 
     <ClientRouter />
   </head>
