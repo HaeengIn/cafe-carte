@@ -163,6 +163,10 @@
   gap: 12px;
 }
 
+.youtube {
+  background-color: var(--cafe-carte-background);
+}
+
 @media (min-width: 320px) and (max-width: 480px) {
   .contents {
     gap: 20px;
