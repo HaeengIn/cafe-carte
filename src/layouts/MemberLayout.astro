@@ -311,14 +311,13 @@ const videoId = await getLatestVideoId(data.youtube_id);
   <!-- Global YouTube layout start -->
   <div class="youtube">
     <div class="youtube-title">
-      <img src={`${imgBucketUrl}/global/youtube.avif`} alt="유튜브 로고" />
-      <h2>최신 YouTube 영상</h2>
-      <h4>
+      <h1 class="fade-down">최신 YouTube 영상</h1>
+      <h2 class="fade-down">
         <span class={data.en_lowercase}>{data.ko}</span>
         <span>의 최신 YouTube 동영상을 시청해보세요</span>
-      </h4>
+      </h2>
     </div>
-    <div class="video-container">
+    <div class="video-container fade-down">
       {videoId ? (
         <iframe
           class="video"
@@ -332,7 +331,7 @@ const videoId = await getLatestVideoId(data.youtube_id);
         <p>동영상을 불러오는데 실패했습니다.</p> // Fallback if video load failed
       )}
     </div>
-    <div class="more-videos">
+    <div class="more-videos fade-down">
     <a
       href="https://youtube.com/@twillitstudioofficial"
       target="_blank"
