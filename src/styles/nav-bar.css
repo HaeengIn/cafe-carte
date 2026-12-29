@@ -76,6 +76,24 @@
   text-decoration: none;
 }
 
+.menu {
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -moz-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -webkit-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+.menu:hover {
+  transform: scale(1.2);
+  -moz-transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+}
+
+.menu:active {
+  transform: scale(0.9);
+  -moz-transform: scale(0.9);
+  -webkit-transform: scale(0.9);
+}
+
 @media (max-width: 480px) {
   .nav-menu {
     justify-content: flex-start;
