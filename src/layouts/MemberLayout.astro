@@ -2,7 +2,7 @@
 import "@styles/members/member/base.css";
 import Layout from "./Layout.astro";
 import { imgBucketUrl } from "@/config";
-import { getLatestVideoId } from "@/lib/youtube";
+import MemberYoutube from "@/components/MemberYoutube.astro";
 
 // Interface for member attribute
 interface Props {
@@ -11,7 +11,6 @@ interface Props {
 
 const { member } = Astro.props;
 const { default: data } = await import(`../data/${member}.json`); // MUST USE RELATIVE PATH
-const videoId = await getLatestVideoId(data.youtube_id);
 ---
 
 <Layout
@@ -309,41 +308,6 @@ const videoId = await getLatestVideoId(data.youtube_id);
   <!-- Global parents layout end -->
 
   <!-- Global YouTube layout start -->
-  <div class="youtube">
-    <div class="youtube-title">
-      <h1 class="fade-down">최신 YouTube 영상</h1>
-      <h2 class="fade-down">
-        <span class={data.en_lowercase}>{data.ko}</span>
-        <span>의 최신 YouTube 동영상을 시청해보세요</span>
-      </h2>
-    </div>
-    <div class="video-container fade-down">
-      {videoId ? (
-        <iframe
-          class="video"
-          src={`https://www.youtube.com/embed/${videoId}`}
-          title="TWILLIT STUDIO의 최신 영상"
-          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
-      ) : (
-        <p>동영상을 불러오는데 실패했습니다.</p> // Fallback if video load failed
-      )}
-    </div>
-    <div class="more-videos fade-down">
-    <a
-      href={`https://youtube.com/${data.youtube_handle}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      style="text-decoration: none;"
-    >
-      <button class="more-videos-button">
-        <span>더 많은 영상</span>
-        <span>보러가기</span>
-      </button>
-    </a>
-  </div>
-  </div>
+  <MemberYoutube member={member} server:defer />
   <!-- Global YouTube layout end -->
 </Layout>
