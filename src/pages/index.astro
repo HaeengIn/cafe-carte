@@ -26,19 +26,21 @@ import "@styles/index.css";
 
     <!-- Front image -->
     <div class="front">
-      <img
-        class="front-image fade-down"
-        src={`${imgBucketUrl}/cafe-carte/front.avif`}
-        alt="카페 카르테 대문"
-        width={1280}
-        height={600}
-      />
+      <div class="fade-dowm">
+        <img
+          class="front-image"
+          src={`${imgBucketUrl}/cafe-carte/front.avif`}
+          alt="카페 카르테 대문"
+          width={1280}
+          height={600}
+        />
+      </div>
     </div>
 
     <!-- Components -->
     <MemberList />
     <Fanding />
-    <Youtube />
+    <Youtube server:defer />
     <Footer />
   </div>
 </Layout>
