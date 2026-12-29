@@ -115,6 +115,7 @@ details {
   border-radius: 30%;
 }
 
+/* Base CSS for youtube div */
 .youtube {
   display: flex;
   flex-direction: column;
@@ -138,6 +139,7 @@ details {
   aspect-ratio: 16 / 9;
   margin: 0 auto;
   border: 0;
+  border-radius: 24px;
 }
 
 .more-videos {
