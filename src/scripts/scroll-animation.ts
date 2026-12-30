@@ -7,6 +7,10 @@ const Initialize = () => {
   intersectionObserver?.disconnect();
   mutationObserver?.disconnect();
 
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
   const observedElements = new WeakSet<Element>();
 
   intersectionObserver = new IntersectionObserver(

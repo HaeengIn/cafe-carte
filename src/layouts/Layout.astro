@@ -87,6 +87,11 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
 
     <!-- Page transition animation setting -->
     <ClientRouter />
+
+    <!-- Shows all contents when JavaScript is disabled -->
+    <script is:inline>
+      document.documentElement.classList.add("js-enabled")
+    </script>
   </head>
   <body>
     <!-- Navigation bar -->
