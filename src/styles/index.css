@@ -38,6 +38,12 @@ body {
   -webkit-mask-composite: source-in;
 }
 
+.youtube-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 @media (max-width: 1024px) {
   .front {
     width: 100%;

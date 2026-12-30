@@ -184,6 +184,12 @@ details {
   -ms-transform: scale(0.9);
 }
 
+.youtube-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 @media (min-width: 320px) and (max-width: 480px) {
   .profile .info h1 {
     font-size: 170%;

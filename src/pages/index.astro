@@ -40,7 +40,12 @@ import "@styles/index.css";
     <!-- Components -->
     <MemberList />
     <Fanding />
-    <Youtube server:defer />
+    <Youtube server:defer>
+      <div slot="fallback" class="youtube-falback">
+        <h3>최신 동영상을 불러오고 있습니다!</h3>
+        <h3>잠시만 기다려주세요...</h3>
+      </div>
+    </Youtube>
     <Footer />
   </div>
 </Layout>
