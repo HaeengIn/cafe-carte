@@ -10,10 +10,11 @@ import "@styles/scroll-animation.css";
 interface Props {
   title: string;
   description: string;
-  url: string;
+  url?: string;
+  noindex?: boolean;
 }
 
-const { title, description, url } = Astro.props;
+const { title, description, url, noindex = false } = Astro.props;
 const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
 ---
 
@@ -32,20 +33,30 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <meta name="author" content="HaeengIn" />
     <meta
       name="robots"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      content={
+        noindex
+          ? "noindex, follow"
+          : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      }
     />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="bingbot" content="index, follow" />
+    <meta
+      name="googlebot"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
+    <meta
+      name="bingbot"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
 
     <!-- Title of page -->
     <title>{title}</title>
 
     <!-- Canonical setting -->
-    <link rel="canonical" href={url} />
+    {url && !noindex && <link rel="canonical" href={url} />}
 
     <!-- Dynamic Open Graph settings -->
     <meta property="og:title" content={title} />
-    <meta property="og:url" content={url} />
+    {url && <meta property="og:url" content={url} />}
     <meta property="og:description" content={description} />
     <meta property="og:image" content={bannerImage} />
 
@@ -90,7 +101,7 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
 
     <!-- Shows all contents when JavaScript is disabled -->
     <script is:inline>
-      document.documentElement.classList.add("js-enabled")
+      document.documentElement.classList.add("js-enabled");
     </script>
   </head>
   <body>
