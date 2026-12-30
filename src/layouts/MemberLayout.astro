@@ -3,6 +3,7 @@ import "@styles/members/member/base.css";
 import Layout from "./Layout.astro";
 import { imgBucketUrl } from "@/config";
 import MemberYoutube from "@/components/MemberYoutube.astro";
+import OptimizedImage from "@/components/OptimizedImage.astro";
 
 // Interface for member attribute
 interface Props {
@@ -53,7 +54,7 @@ const { default: data } = await import(`../data/${member}.json`); // MUST USE RE
       </span>
 
       <!-- Profile image -->
-      <img
+      <OptimizedImage
         class="fade-left"
         src={`${imgBucketUrl}/${data.en_lowercase}/portrait.avif`}
         alt={`${data.ko} 프로필 이미지`}
@@ -206,7 +207,7 @@ const { default: data } = await import(`../data/${member}.json`); // MUST USE RE
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img
+            <OptimizedImage
               src={data.parents.mama_1.profile}
               alt={`${data.ko} 마마 1 프로필 이미지`}
               width={400}
@@ -232,7 +233,7 @@ const { default: data } = await import(`../data/${member}.json`); // MUST USE RE
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img
+            <OptimizedImage
               src={data.parents.mama_2.profile}
               alt={`${data.ko} 마마 2 프로필 이미지`}
               width={400}
@@ -263,7 +264,7 @@ const { default: data } = await import(`../data/${member}.json`); // MUST USE RE
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
+          <OptimizedImage
             src={data.parents.mama.profile}
             alt={`${data.ko} 마마 프로필 이미지`}
             width={400}
@@ -292,7 +293,7 @@ const { default: data } = await import(`../data/${member}.json`); // MUST USE RE
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img
+        <OptimizedImage
           src={data.parents.papa.profile}
           alt={`${data.ko} 파파 프로필 이미지`}
           width={400}

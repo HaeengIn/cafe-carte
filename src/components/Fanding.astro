@@ -1,6 +1,7 @@
 ---
 import { imgBucketUrl } from "../config";
 import "@styles/fanding.css";
+import OptimizedImage from "./OptimizedImage.astro";
 
 const FANDING_IMAGES = Array.from(
   { length: 9 }, // Fanding banner image count
@@ -27,12 +28,12 @@ const slides = FANDING_IMAGES.map((src, index) => {
 
 <div class="fanding" data-fanding>
   <span class="fanding-title fade-down">
-    <img
+    <OptimizedImage
       src={`${imgBucketUrl}/cafe-carte/fanding.avif`}
       alt="팬딩 로고"
       class="fanding-logo"
-      width="48"
-      height="48"
+      width={48}
+      height={48}
     />
     <h1>Fanding</h1>
   </span>
@@ -47,11 +48,11 @@ const slides = FANDING_IMAGES.map((src, index) => {
           data-slide
           style={`--offset:${slide.offset};--scale:${slide.scale};--shade:${slide.shade};--z-index:${slide.zIndex};opacity:${slide.opacity}`}
         >
-          <img
+          <OptimizedImage
             src={slide.src}
             alt={`팬딩 이미지 ${slide.index + 1}`}
-            width="1790"
-            height="1000"
+            width={1790}
+            height={1000}
             draggable="false"
           />
         </div>

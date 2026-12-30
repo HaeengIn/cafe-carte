@@ -1,4 +1,5 @@
 ---
+import OptimizedImage from "@/components/OptimizedImage.astro";
 import { imgBucketUrl } from "../config";
 import Layout from "@layouts/Layout.astro";
 import MemberList from "@components/MemberList.astro";
@@ -27,12 +28,13 @@ import "@styles/index.css";
     <!-- Front image -->
     <div class="front">
       <div class="fade-down">
-        <img
+        <OptimizedImage
           class="front-image"
           src={`${imgBucketUrl}/cafe-carte/front.avif`}
           alt="카페 카르테 대문"
           width={1280}
           height={600}
+          loading="eager"
         />
       </div>
     </div>

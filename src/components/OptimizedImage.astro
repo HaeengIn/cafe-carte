@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  loading?: "lazy" | "eager";
+  draggable?: "true" | "false";
+  style?: string;
+}
+
+const { loading = "lazy", ...props } = Astro.props;
+---
+
+<img {...props} loading={loading} />

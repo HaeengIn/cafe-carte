@@ -1,6 +1,7 @@
 ---
 import { imgBucketUrl, memberList } from "../config";
 import "@styles/member-list.css";
+import OptimizedImage from "./OptimizedImage.astro";
 ---
 
 <div class="members">
@@ -15,7 +16,7 @@ import "@styles/member-list.css";
         data-kor={item.kor}
         data-astro-prefetch
       >
-        <img
+        <OptimizedImage
           class="profile"
           src={`${imgBucketUrl}/${item.eng}/profile.avif`}
           alt={`${item.kor} 프로필 이미지`}

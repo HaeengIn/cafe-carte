@@ -2,13 +2,14 @@
 import { imgBucketUrl } from "@/config";
 import { getLatestVideoId } from "@/lib/youtube";
 import "@styles/youtube.css";
+import OptimizedImage from "./OptimizedImage.astro";
 
 const videoId = await getLatestVideoId("UCvQee514TvQ3ZEu85kb_IUQ"); // YouTube Channel ID of TWILLIT STUDIO
 ---
 
 <div class="youtube">
   <div class="title fade-down">
-    <img
+    <OptimizedImage
       class="youtube-logo"
       src={`${imgBucketUrl}/global/youtube.avif`}
       alt="유튜브 로고"

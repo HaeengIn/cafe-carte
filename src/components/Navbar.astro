@@ -1,16 +1,18 @@
 ---
+import OptimizedImage from "./OptimizedImage.astro";
 import { imgBucketUrl } from "../config";
 import "@styles/nav-bar.css";
 ---
 
 <nav class="navbar" transition:persist>
   <a href="/" class="logo" data-astro-prefetch>
-    <img
+    <OptimizedImage
       width={93}
       height={50}
       class="nav-logo"
       src={`${imgBucketUrl}/cafe-carte/logo.avif`}
       alt="카페 카르테 로고"
+      loading="eager"
     />
   </a>
   <div class="nav-menu">
