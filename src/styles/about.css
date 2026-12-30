@@ -67,3 +67,10 @@ small {
 a {
   color: #000000;
 }
+
+@media (max-width: 768px) {
+  main {
+    text-align: center;
+    font-size: small;
+  }
+}
