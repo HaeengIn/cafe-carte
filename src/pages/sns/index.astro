@@ -29,6 +29,8 @@ import "@styles/sns.css";
             <a
               class={`${item.eng} fade-down`}
               href={sns[item.eng as keyof typeof sns]?.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <img
                 src={`${imgBucketUrl}/${item.eng}/youtube.png`}
@@ -41,6 +43,8 @@ import "@styles/sns.css";
             <a
               class={`${item.eng} fade-down`}
               href={sns[item.eng as keyof typeof sns]?.x}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <img
                 src={`${imgBucketUrl}/${item.eng}/x.png`}
@@ -53,6 +57,8 @@ import "@styles/sns.css";
             <a
               class={`${item.eng} fade-down`}
               href={sns[item.eng as keyof typeof sns]?.chzzk}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <img
                 src={`${imgBucketUrl}/${item.eng}/chzzk.png`}
@@ -83,6 +89,8 @@ import "@styles/sns.css";
           <a
             class="twillit-studio fade-down"
             href={sns["twillit-studio"].youtube}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <img
               src={`${imgBucketUrl}/twillit-studio/youtube.png`}
@@ -92,7 +100,12 @@ import "@styles/sns.css";
             />
             <span>YouTube</span>
           </a>
-          <a class="twillit-studio fade-down" href={sns["twillit-studio"].x}>
+          <a
+            class="twillit-studio fade-down"
+            href={sns["twillit-studio"].x}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src={`${imgBucketUrl}/twillit-studio/x.png`}
               alt={`트윌릿 스튜디오 X 링크`}
@@ -101,7 +114,12 @@ import "@styles/sns.css";
             />
             <span>X</span>
           </a>
-          <a class="twillit-studio fade-down" href={sns["twillit-studio"].cafe}>
+          <a
+            class="twillit-studio fade-down"
+            href={sns["twillit-studio"].cafe}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src={`${imgBucketUrl}/twillit-studio/cafe.png`}
               alt={`트윌릿 스튜디오 네이버 카페 링크`}
