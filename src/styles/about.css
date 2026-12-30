@@ -1,84 +1,69 @@
-@import url(./variables.css);
+.about-cafe-carte,
+.about-twillit-studio,
+.about-dev,
+.update {
+  padding: 20px;
+}
 
-.content {
+.desc {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
+  flex-direction: column;
+}
 
-  min-height: calc(100vh - 55px);
+span {
+  display: block;
+  font-size: 150%;
+}
 
+b,
+a {
+  display: inline-block;
+}
+
+a {
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -moz-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -webkit-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+a:hover {
+  transform: scale(1.2);
+  -moz-transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+
+  text-shadow: #000000 0 0 1px;
+}
+
+a:active {
+  transform: scale(0.9);
+  -moz-transform: scale(0.9);
+  -webkit-transform: scale(0.9);
+}
+
+.about-twillit-studio,
+.update {
   background-color: var(--cafe-carte-background);
 }
 
-.warning {
-  text-align: left;
-  font-size: 150%;
-  color: #ff4a4a;
-  width: 600px;
-  word-break: keep-all;
-
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+h1 {
+  font-size: 350%;
+  font-weight: 600;
 }
 
-.link {
-  text-decoration: none;
-  color: #3e7766;
+h2 {
+  font-size: 250%;
+  font-weight: 500;
 }
 
-.dev-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+small {
+  font-size: 80%;
+  color: gray;
+
+  a {
+    color: gray;
+  }
 }
 
-.header {
-  font-size: 170%;
-}
-
-.dev-info .link {
-  font-size: 150%;
-  text-align: right;
-}
-
-@media (max-width: 768px) {
-  .content {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .warning {
-    font-size: 120%;
-    word-break: keep-all;
-    width: 100vw;
-    text-align: center;
-  }
-
-  .warning-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .dev-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-
-    text-align: center;
-  }
-
-  .header {
-    font-size: 120%;
-  }
-
-  .dev-info .link {
-    font-size: 110%;
-  }
+a {
+  color: #000000;
 }
