@@ -70,3 +70,20 @@
   -webkit-transform: scale(0.9);
   -ms-transform: scale(0.9);
 }
+
+@media (max-width: 1024px) {
+  .desc {
+    padding: 0 4px;
+  }
+
+  .video {
+    width: 90%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .tip {
+    padding: 4px;
+    text-align: center;
+  }
+}

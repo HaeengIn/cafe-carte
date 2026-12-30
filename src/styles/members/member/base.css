@@ -286,4 +286,25 @@ details {
   .parents a {
     overflow-wrap: anywhere;
   }
+
+  .youtube-title {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .video-container {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+
+  .video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
 }
