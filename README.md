@@ -22,7 +22,7 @@
 - 프로덕션 서버 실행
 
   ```bash
-  pnpm build && pnpm preview
+  pnpm build && pnpm start
   ```
 
 - 개발 서버 실행
