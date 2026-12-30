@@ -57,6 +57,10 @@ b {
   font-weight: 600;
 }
 
+small {
+  font-size: 70%;
+}
+
 .details-contents {
   overflow: hidden;
   height: 0;
