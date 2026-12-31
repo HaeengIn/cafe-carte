@@ -311,7 +311,7 @@ const { default: data } = await import(`../data/${member}.json`); // MUST USE RE
 
   <!-- Global YouTube layout start -->
   <MemberYoutube member={member} server:defer>
-    <div slot="fallback" class="youtube-fallback">
+    <div slot="fallback" class="youtube youtube-fallback">
       <h3>최신 동영상을 불러오고 있습니다!</h3>
       <h3>잠시만 기다려주세요...</h3>
     </div>
