@@ -1,6 +1,16 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import "@styles/about.css";
+import { DatabaseSync } from "node:sqlite";
+
+const db = new DatabaseSync("src/data/update-log.db", { readOnly: true });
+const data = db
+  .prepare(
+    'SELECT version, revision, content, isBold FROM "update-log" ORDER BY revision DESC',
+  )
+  .all();
+
+db.close();
 ---
 
 <Layout
@@ -12,12 +22,12 @@ import "@styles/about.css";
   <div class="about-cafe-carte">
     <!-- Title -->
     <div class="title">
-      <h1>카페 카르테</h1>
-      <h2>About Cafe Carte</h2>
+      <h1 class="fade-right">카페 카르테</h1>
+      <h2 class="fade-right">About Cafe Carte</h2>
     </div>
 
     <!-- Description -->
-    <div class="desc">
+    <div class="desc fade-right">
       <span>
         카페 카르테는 TWILLIT STUDIO의 5인조 버추얼 스트리머 그룹입니다.
       </span>
@@ -34,29 +44,29 @@ import "@styles/about.css";
   <!-- Introduce TWILLIT STUDIO & SAMG Entertainment -->
   <div class="about-twillit-studio">
     <!-- Title -->
-    <div class="title">
+    <div class="title fade-right">
       <h1>TWILLIT STUDIO</h1>
     </div>
 
     <!-- Description -->
     <div class="desc">
-      <span>
+      <span class="fade-right">
         TWILLIT STUDIO<small>(트윌릿 스튜디오)</small>는 SAMG Entertainment
         산하의 버추얼 브랜드입니다.
       </span>
-      <span>
+      <span class="fade-right">
         SAMG Entertainment는 <b>최강전사 미니특공대</b>,{" "}
         <b>미라큘러스: 레이디버그와 블랙캣</b>, <b>티니핑 시리즈</b>의
         애니메이션을 제작한 기업이며,
       </span>
-      <span>
+      <span class="fade-right">
         <a class="mocoparfe" href="/members/mocoparfe">
           모코 파르페
         </a>
         가 오프닝 송을 부른 <b>위시캣 시리즈</b>의 애니메이션을 제작한 곳이기도
         한답니다!
       </span>
-      <span>
+      <span class="fade-right">
         <small>
           모코 파르페의 노래는 시즌 2에 등장합니다.{" "}
           <a
@@ -76,7 +86,7 @@ import "@styles/about.css";
   <div class="about-dev">
     <!-- Description -->
     <div class="desc">
-      <span>
+      <span class="fade-right">
         본 웹 사이트는{" "}
         <a
           href="https://haeengin.com"
@@ -87,11 +97,11 @@ import "@styles/about.css";
         </a>
         이 제작하였으며, <b>100% 비영리적 목적으로 운영됩니다.</b>
       </span>
-      <span>
+      <span class="fade-right">
         2026년 8월 6일부터 2026년 12월 31일까지, 총 147일 동안 개발되어 현재까지
         서비스 중에 있습니다.
       </span>
-      <span>
+      <span class="fade-right">
         웹 사이트에서 문제나 버그를 발견했다면, 혹은 건의 사항이 있다면, 혹은
         기타 사유로 문의할 일이 있다면{" "}
         <a
@@ -103,7 +113,7 @@ import "@styles/about.css";
         </a>
         로 메일을 보내주세요!
       </span>
-      <span>
+      <span class="fade-right">
         아니면{" "}
         <a href="https://github.com/HaeengIn/cafe-carte">GitHub 리포지토리</a>에
         직접적으로 기여할 수 있답니다!
@@ -114,14 +124,18 @@ import "@styles/about.css";
   <!-- Update log -->
   <div class="update">
     <!-- Title -->
-    <div class="title">
+    <div class="title fade-right">
       <h4>업데이트 로그</h4>
     </div>
 
     <!-- Log -->
-    <div class="log">
+    <div class="log fade-right">
       <ul>
-        <li>v1.0.0 (r601) - 서비스 출시!</li>
+        {data.map((item) => (
+          <li class:list={{ "font-bold": item.isBold }}>
+            {item.version} (r{item.revision}) - {item.content}
+          </li>
+        ))}
       </ul>
       <small>여기서 'r'은 몇 번의 수정이 있었는지 보여줍니다.</small>
     </div>
