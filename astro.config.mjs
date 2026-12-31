@@ -10,8 +10,10 @@ export default defineConfig({
     defaultStrategy: "viewport",
   },
 
+  output: "server",
+
   experimental: {
-    clientPrerender: true,
+    clientPrerender: false,
   },
 
   adapter: node({

@@ -102,6 +102,9 @@ const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
     <!-- Shows all contents when JavaScript is disabled -->
     <script is:inline>
       document.documentElement.classList.add("js-enabled");
+      document.addEventListener("astro:before-swap", (event) => {
+        event.newDocument.documentElement.classList.add("js-enabled");
+      });
     </script>
   </head>
   <body>
