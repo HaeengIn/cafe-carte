@@ -1,0 +1,89 @@
+.youtube {
+  background-color: var(--cafe-carte-background);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.youtube-logo {
+  width: 80px;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+}
+
+.video {
+  width: 60%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+
+  border-radius: 24px;
+}
+
+.more-videos,
+.tip {
+  display: flex;
+  justify-content: center;
+}
+
+.more-videos-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  padding: 20px;
+  border-radius: 16px;
+  border-style: none;
+
+  background-color: #ff0033;
+  color: #ffffff;
+
+  font-size: 110%;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -webkit-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -moz-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+.more-videos-button:hover {
+  transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+  -ms-transform: scale(1.2);
+
+  box-shadow: #ff0033 0 0 20px;
+}
+
+.more-videos-button:active {
+  transform: scale(0.9);
+  -webkit-transform: scale(0.9);
+  -ms-transform: scale(0.9);
+}
+
+@media (max-width: 1024px) {
+  .desc {
+    padding: 0 4px;
+  }
+
+  .video {
+    width: 90%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .tip {
+    padding: 4px;
+    text-align: center;
+  }
+}

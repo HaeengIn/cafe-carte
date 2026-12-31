@@ -1,0 +1,32 @@
+---
+import OptimizedImage from "./OptimizedImage.astro";
+import { imgBucketUrl } from "../config";
+import "@styles/nav-bar.css";
+---
+
+<nav class="navbar" transition:persist>
+  <a href="/" class="logo" data-astro-prefetch>
+    <OptimizedImage
+      width={93}
+      height={50}
+      class="nav-logo"
+      src={`${imgBucketUrl}/cafe-carte/logo.avif`}
+      alt="카페 카르테 로고"
+      loading="eager"
+    />
+  </a>
+  <div class="nav-menu">
+    <a class="menu" href="/members" data-astro-prefetch>
+      MEMBERS
+    </a>
+    <a class="menu" href="/sns" data-astro-prefetch>
+      SNS
+    </a>
+    <a class="menu" href="/about" data-astro-prefetch>
+      ABOUT
+    </a>
+    <a class="menu" href="/status" data-astro-prefetch>
+      STATUS
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,53 @@
+---
+import OptimizedImage from "@/components/OptimizedImage.astro";
+import { imgBucketUrl } from "../config";
+import Layout from "@layouts/Layout.astro";
+import MemberList from "@components/MemberList.astro";
+import Fanding from "@components/Fanding.astro";
+import Footer from "@components/Footer.astro";
+import Youtube from "@components/Youtube.astro";
+import "@styles/index.css";
+---
+
+<Layout
+  title="홈 | 카페 카르테"
+  description="TWILLIT STUDIO의 5인조 버추얼 그룹, 카페 카르테의 비공식 팬 웹 사이트입니다."
+  url="https://cafe-carte.fans"
+>
+  <div class="home">
+    <!--
+      Website description
+      !! DOES NOT SHOW IN REAL SERVICE !!
+    -->
+    <p class="description">
+      TWILLIT STUDIO의 3D VTuber 그룹, 카페 카르테의 비공식 팬 웹사이트. 모코
+      파르페, 한서린, 댕키, 유우희, 에루 솔스티스와 카페 카르테에 대해
+      알아보세요.
+    </p>
+
+    <!-- Front image -->
+    <div class="front">
+      <div class="fade-down">
+        <OptimizedImage
+          class="front-image"
+          src={`${imgBucketUrl}/cafe-carte/front.avif`}
+          alt="카페 카르테 대문"
+          width={1280}
+          height={600}
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <!-- Components -->
+    <MemberList />
+    <Fanding />
+    <Youtube server:defer>
+      <div slot="fallback" class="youtube-falback">
+        <h3>최신 동영상을 불러오고 있습니다!</h3>
+        <h3>잠시만 기다려주세요...</h3>
+      </div>
+    </Youtube>
+    <Footer />
+  </div>
+</Layout>

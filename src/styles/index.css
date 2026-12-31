@@ -1,0 +1,59 @@
+@import url(./variables.css);
+
+body {
+  overflow-x: hidden;
+}
+
+.home > div {
+  padding: 12px 0;
+}
+
+.front {
+  background-color: var(--cafe-carte-background);
+  padding-top: 0 !important;
+}
+
+.front-image {
+  width: 100%;
+  height: auto;
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.youtube-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .front {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .front-image {
+    display: block;
+    width: 200%;
+    height: auto;
+    margin-left: -50%;
+  }
+}

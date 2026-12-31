@@ -1,0 +1,39 @@
+.footer {
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  color: var(--cafe-carte);
+  cursor: default;
+}
+
+.credit {
+  display: block;
+  white-space: nowrap;
+}
+
+.credit a {
+  display: inline-block;
+  width: auto;
+}
+
+.footer-link {
+  color: var(--cafe-carte);
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -moz-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -webkit-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+.footer-link:hover {
+  transform: scale(1.2);
+  -moz-transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+
+  text-shadow: #000000 0 0 2px;
+}
+
+.footer-link:active {
+  transform: scale(0.9);
+  -moz-transform: scale(0.9);
+  -webkit-transform: scale(0.9);
+}

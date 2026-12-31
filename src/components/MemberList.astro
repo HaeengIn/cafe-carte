@@ -1,0 +1,32 @@
+---
+import { imgBucketUrl, memberList } from "../config";
+import "@styles/member-list.css";
+import OptimizedImage from "./OptimizedImage.astro";
+---
+
+<div class="members">
+  <h1 class="fade-down">Members</h1>
+  <h3 id="member-name" class="member-name"></h3>
+  <div class="members-list">
+    {memberList.map((item) => (
+      <a
+        class="profile fade-right"
+        href={`/members/${item.eng}`}
+        data-eng={item.eng}
+        data-kor={item.kor}
+        data-astro-prefetch
+      >
+        <OptimizedImage
+          class="profile"
+          src={`${imgBucketUrl}/${item.eng}/profile.avif`}
+          alt={`${item.kor} 프로필 이미지`}
+          width={179}
+          height={236}
+          style={`--member-color: var(--${item.eng})`}
+        />
+      </a>
+    ))}
+  </div>
+</div>
+
+<script src="@scripts/member-list.js"></script>

@@ -1,0 +1,80 @@
+.about-cafe-carte,
+.about-twillit-studio,
+.about-dev,
+.update {
+  padding: 20px;
+}
+
+.desc {
+  display: flex;
+  flex-direction: column;
+}
+
+span {
+  display: block;
+  font-size: 150%;
+}
+
+b,
+a {
+  display: inline-block;
+}
+
+a {
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -moz-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -webkit-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+a:hover {
+  transform: scale(1.2);
+  -moz-transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+
+  text-shadow: #000000 0 0 1px;
+}
+
+a:active {
+  transform: scale(0.9);
+  -moz-transform: scale(0.9);
+  -webkit-transform: scale(0.9);
+}
+
+.about-twillit-studio,
+.update {
+  background-color: var(--cafe-carte-background);
+}
+
+h1 {
+  font-size: 350%;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 250%;
+  font-weight: 500;
+}
+
+small {
+  font-size: 80%;
+  color: gray;
+
+  a {
+    color: gray;
+  }
+}
+
+a {
+  color: #000000;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  main {
+    text-align: center;
+    font-size: small;
+  }
+}

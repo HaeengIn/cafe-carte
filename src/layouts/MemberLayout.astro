@@ -1,0 +1,320 @@
+---
+import "@styles/members/member/base.css";
+import Layout from "./Layout.astro";
+import { imgBucketUrl } from "@/config";
+import MemberYoutube from "@/components/MemberYoutube.astro";
+import OptimizedImage from "@/components/OptimizedImage.astro";
+
+// Interface for member attribute
+interface Props {
+  member: string;
+}
+
+const { member } = Astro.props;
+const { default: data } = await import(`../data/${member}.json`); // MUST USE RELATIVE PATH
+---
+
+<Layout
+  title={`${data.ko} | 카페 카르테`}
+  description={`카페 카르테의 ${data.position}, ${data.ko}에 대해 알아보세요.`}
+  url={`https://cafe-carte.fans/members/${member}`}
+>
+  <!-- Global profile layout start -->
+  <div class="profile">
+    <!-- Profile infoes -->
+    <span class="info fade-right">
+      <p>{data.race}</p>
+      <h1 class={data.en_lowercase}>{data.ko}</h1>
+      <h5 class={data.en_lowercase}>{data.en_uppercase}</h5>
+      <p>
+        <Fragment set:html={data.story} />
+      </p>
+      <span class="position">
+        <b style={`color: var(--${data.en_lowercase});`}>「{data.position}」</b>{" "}
+        of Cafe Carte
+      </span>
+    </span>
+
+    <!-- Profile image division -->
+    <div class="image-wrapper">
+      <!-- Debut date -->
+      <span class="debut-date fade-left">
+        <span>[ 데뷔일 ]</span>
+        <span class="debut-date-chzzk">
+          {data.debut_date} on{" "}
+          <a
+            class="chzzk"
+            href={data.chzzk}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CHZZK
+          </a>
+        </span>
+      </span>
+
+      <!-- Profile image -->
+      <OptimizedImage
+        class="fade-left"
+        src={`${imgBucketUrl}/${data.en_lowercase}/portrait.avif`}
+        alt={`${data.ko} 프로필 이미지`}
+        width={450}
+        height={450}
+        loading="eager"
+      />
+    </div>
+  </div>
+  <!-- Global profile layout end -->
+  <!-- Global detail layout start -->
+  <div class="detail">
+    <!-- Layout for Moco Parfe & Han Seo Rin -->
+    {(data.en_lowercase === "mocoparfe" ||
+      data.en_lowercase === "hanseorin") && (
+      <>
+        <div class="detail-main">
+          <span class="info fade-right">
+            <span class="info-detail">
+              <b>나이</b>: {data.age}
+            </span>
+            <span class="info-detail">
+              <b>키</b>: {data.height}
+            </span>
+            <span class="info-detail">
+              <b>몸무게</b>: {data.weight}
+            </span>
+            <span class="info-detail">
+              <b>생일</b>: {data.birthday}
+            </span>
+            <span class="info-detail">
+              <b>MBTI</b>: {data.mbti}
+            </span>
+          </span>
+          {data.en_lowercase === "mocoparfe" && (
+            <>
+              <span class="favorite-song fade-down">
+                <b>[ 좋아하는 노래 ]</b>
+                {data.favorite_song.map((item: string) => (
+                  <span>{item}</span>
+                ))}
+              </span>
+              <span class="hobby fade-left">
+                <b>[ 좋아하는 취미 ]</b>
+                {data.favorite_hobby.map((item: string) => (
+                  <span>{item}</span>
+                ))}
+              </span>
+            </>
+          )}
+          {data.en_lowercase === "hanseorin" && (
+            <>
+              <span class="favorites fade-down">
+                <b>[ 좋아하는 것 ]</b>
+                {data.favorite.map((item: string) => (
+                  <span>{item}</span>
+                ))}
+              </span>
+              <span class="dislikes fade-left">
+                <b>[ 싫어하는 것 ]</b>
+                {data.dislike.map((item: string) => (
+                  <span>{item}</span>
+                ))}
+              </span>
+            </>
+          )}
+        </div>
+        <details>
+          <summary class="favorite-real fade-down">[ 빨간약 먹기 ]</summary>
+          <div class="favorite-real-contents">
+            <div>
+              <span>
+                <b>[ 좋아하는 것 (찐) ]</b>
+              </span>
+              <span>
+                {data.favorite_real.map((item: string) => (
+                  <span>{item}</span>
+                ))}
+              </span>
+            </div>
+          </div>
+        </details>
+      </>
+    )}
+
+    <!-- Layout for Dang Key & UuHee & Aeru Solstice -->
+    {data.en_lowercase !== "mocoparfe" && data.en_lowercase !== "hanseorin" && (
+      <>
+        <span class="info fade-right">
+          <span class="info-detail">
+            <b>나이</b>:&nbsp;
+            <Fragment set:html={data.age} />
+          </span>
+          <span class="info-detail">
+            <b>키</b>: {data.height}
+          </span>
+          <span class="info-detail">
+            <b>몸무게</b>: {data.weight}
+          </span>
+          <span class="info-detail">
+            <b>생일</b>: {data.birthday}
+          </span>
+          {data.en_lowercase === "uuhee" && (
+            <span class="info-detail">
+              <b>MBTI</b>: {data.mbti}
+            </span>
+          )}
+
+          {/* Shows MBTI & Personal color for Aeru Solstice */}
+          {data.en_lowercase === "aerusolstice" && (
+            <>
+              <span class="info-detail">
+                <b>MBTI</b>: {data.mbti}
+              </span>
+              <span class="info-detail">
+                <b>퍼스널 컬러</b>:&nbsp;
+                <a
+                  class="personal-color-link"
+                  href="https://x.com/search?q=%23PAINTaeru&f=live"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="personal-color">{data.personal_color}</span>
+                </a>
+              </span>
+            </>
+          )}
+        </span>
+
+        {/* Slot other details of UuHee & Dang Key & Aeru Solstice */}
+        <slot name="personal_details" />
+      </>
+    )}
+  </div>
+
+  <!-- Slot for other infoes -->
+  <slot name="other_info" />
+
+  <!-- Global parents layout start -->
+  <div class="parents">
+    <!-- If member is Han Seo Rin: 2 Mama -->
+    {data.en_lowercase === "hanseorin" && (
+      <>
+        <div class="mama-1 fade-right">
+          <span class="role">
+            <b>[ 마마 ]</b>
+          </span>
+          <a
+            class="profile-image"
+            href={data.parents.mama_1.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <OptimizedImage
+              src={data.parents.mama_1.profile}
+              alt={`${data.ko} 마마 1 프로필 이미지`}
+              width={400}
+              height={400}
+            />
+          </a>
+          <span>@{data.parents.mama_1.username}</span>
+          <a
+            href={data.parents.mama_1.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {data.parents.mama_1.url}
+          </a>
+        </div>
+        <div class="mama-2 fade-down">
+          <span class="role">
+            <b>[ 마마 ]</b>
+          </span>
+          <a
+            class="profile-image"
+            href={data.parents.mama_2.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <OptimizedImage
+              src={data.parents.mama_2.profile}
+              alt={`${data.ko} 마마 2 프로필 이미지`}
+              width={400}
+              height={400}
+            />
+          </a>
+          <span>@{data.parents.mama_2.username}</span>
+          <a
+            href={data.parents.mama_2.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {data.parents.mama_2.url}
+          </a>
+        </div>
+      </>
+    )}
+
+    <!-- If not Han Seo Rin: 1 Mama -->
+    {data.en_lowercase !== "hanseorin" && (
+      <div class="mama fade-right">
+        <span class="role">
+          <b>[ 마마 ]</b>
+        </span>
+        <a
+          class="profile-image"
+          href={data.parents.mama.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <OptimizedImage
+            src={data.parents.mama.profile}
+            alt={`${data.ko} 마마 프로필 이미지`}
+            width={400}
+            height={400}
+          />
+        </a>
+        <span>@{data.parents.mama.username}</span>
+        <a
+          href={data.parents.mama.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {data.parents.mama.url}
+        </a>
+      </div>
+    )}
+
+    <!-- Papa layout -->
+    <div class="papa fade-left">
+      <span class="role">
+        <b>[ 파파 ]</b>
+      </span>
+      <a
+        class="profile-image"
+        href={data.parents.papa.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <OptimizedImage
+          src={data.parents.papa.profile}
+          alt={`${data.ko} 파파 프로필 이미지`}
+          width={400}
+          height={400}
+        />
+      </a>
+      <span>@{data.parents.papa.username}</span>
+      <a href={data.parents.papa.url} target="_blank" rel="noopener noreferrer">
+        {data.parents.papa.url}
+      </a>
+    </div>
+  </div>
+  <!-- Global parents layout end -->
+
+  <!-- Global YouTube layout start -->
+  <MemberYoutube member={member} server:defer>
+    <div slot="fallback" class="youtube-fallback">
+      <h3>최신 동영상을 불러오고 있습니다!</h3>
+      <h3>잠시만 기다려주세요...</h3>
+    </div>
+  </MemberYoutube>
+  <!-- Global YouTube layout end -->
+</Layout>

@@ -1,0 +1,126 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { faviconBucketUrl } from "@/config";
+import Navbar from "@components/Navbar.astro";
+import "@styles/reset.css";
+import "@styles/global.css";
+import "@styles/scroll-animation.css";
+
+// Interface for head settings
+interface Props {
+  title: string;
+  description: string;
+  url?: string;
+  noindex?: boolean;
+}
+
+const { title, description, url, noindex = false } = Astro.props;
+const bannerImage = "https://static.cafe-carte.fans/img/cafe-carte/banner.jpg";
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!-- Meta settings -->
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="카페 카르테, Cafe Carte, 모코 파르페, 한서린, 댕키, 유우희, 에루 솔스티스, 팬사이트, TWILLIT STUDIO, 트윌릿"
+    />
+    <meta name="author" content="HaeengIn" />
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? "noindex, follow"
+          : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      }
+    />
+    <meta
+      name="googlebot"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
+    <meta
+      name="bingbot"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
+
+    <!-- Title of page -->
+    <title>{title}</title>
+
+    <!-- Canonical setting -->
+    {url && !noindex && <link rel="canonical" href={url} />}
+
+    <!-- Dynamic Open Graph settings -->
+    <meta property="og:title" content={title} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={bannerImage} />
+
+    <!-- Static Open Graph settings -->
+    <meta property="og:image:alt" content="카페 카르테 배너" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="카페 카르테" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
+
+    <!-- X Card settings -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={bannerImage} />
+    <meta name="twitter:site" content="@as_P_ra" />
+    <meta name="theme-color" content="#efeeea" />
+
+    <!-- Favicon settings -->
+    <link
+      rel="icon"
+      type="image/png"
+      href={`${faviconBucketUrl}/favicon-96x96.png`}
+      sizes="96x96"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${faviconBucketUrl}/favicon.svg`}
+    />
+    <link rel="shortcut icon" href={`${faviconBucketUrl}/favicon.ico`} />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href={`${faviconBucketUrl}/apple-touch-icon.png`}
+    />
+    <meta name="apple-mobile-web-app-title" content="카페 카르테" />
+    <link rel="manifest" href={`${faviconBucketUrl}/site.webmanifest`} />
+
+    <!-- Page transition animation setting -->
+    <ClientRouter />
+
+    <!-- Shows all contents when JavaScript is disabled -->
+    <script is:inline>
+      document.documentElement.classList.add("js-enabled");
+      document.addEventListener("astro:before-swap", (event) => {
+        event.newDocument.documentElement.classList.add("js-enabled");
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Navigation bar -->
+    <Navbar />
+
+    <!-- 
+      Main slot
+      Every contents (except navbar) show here
+    -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Gloal script settings -->
+    <script src="@scripts/scroll-animation.ts"></script>
+    <script src="@scripts/details.ts"></script>
+  </body>
+</html>

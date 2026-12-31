@@ -1,0 +1,234 @@
+.detail {
+  background-color: var(--cafe-carte-background);
+  padding: 10px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.detail span.info,
+.detail span.favorites,
+.detail span.dislikes {
+  display: flex;
+  flex-direction: column;
+}
+
+.personal-details {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 40px;
+}
+
+.detail span.info span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail span.info del.age {
+  font-size: 70%;
+  color: gray;
+}
+
+.personal-color-link {
+  text-decoration: none;
+  color: black;
+}
+
+.personal-color {
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+.personal-color:hover {
+  color: #fde498;
+  cursor: pointer;
+
+  transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+  -moz-transform: scale(1.2);
+
+  text-shadow: #000000 0 0 4px;
+}
+
+.personal-color:active {
+  transform: scale(0.8);
+  -webkit-transform: scale(0.8);
+  -moz-transform: scale(0.8);
+}
+
+.traits {
+  padding: 10px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.traits span.good-at,
+.traits span.bad-at {
+  display: flex;
+  flex-direction: column;
+}
+
+.goals {
+  background-color: var(--cafe-carte-background);
+  padding: 10px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.goals .want-to-do,
+.goals .goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.goals .want-to-do span b {
+  font-size: larger;
+}
+
+.rainbow {
+  animation: rainbow 4s linear infinite;
+  text-shadow: #000000 0 0 4px;
+}
+
+@keyframes rainbow {
+  0% {
+    color: rgb(255, 0, 0);
+  }
+  16.66% {
+    color: rgb(255, 255, 0);
+  }
+  33.33% {
+    color: rgb(0, 255, 0);
+  }
+  50% {
+    color: rgb(0, 255, 255);
+  }
+  66.66% {
+    color: rgb(0, 0, 255);
+  }
+  83.33% {
+    color: rgb(255, 0, 255);
+  }
+  100% {
+    color: rgb(255, 0, 0);
+  }
+}
+
+.ohsi-info {
+  padding: 10px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+  text-align: center;
+}
+
+.hashtag-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ohsi-info span.ohsimark,
+.ohsi-info span.hashtag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.parents {
+  background-color: var(--cafe-carte-background);
+  padding: 10px 40px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+}
+
+.parents .mama,
+.parents .papa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 320px) {
+  .debut-date-chzzk {
+    align-items: center;
+  }
+
+  .detail,
+  .personal-details {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .detail .info {
+    width: 100%;
+  }
+
+  del.age {
+    font-size: 55% !important;
+  }
+
+  .traits,
+  .goals,
+  .ohsi-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 480px) {
+  .detail,
+  .personal-details {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .goals,
+  .ohsi-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .profile {
+    align-items: center;
+  }
+
+  .debut-date-chzzk {
+    align-items: center;
+  }
+
+  .detail {
+    padding: 10px;
+    /* gap: 20px; */
+  }
+}

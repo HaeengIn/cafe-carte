@@ -1,0 +1,124 @@
+.profile span.position b {
+  color: var(--dangkey);
+}
+
+.detail {
+  background-color: var(--cafe-carte-background);
+  padding: 10px 40px;
+  font-size: 150%;
+
+  display: flex;
+  align-items: center;
+}
+
+.detail .info {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.personal-details {
+  width: 80%;
+  display: flex;
+  align-items: flex-start;
+}
+
+.favorites,
+.dislikes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.favorites-content,
+.dislikes-content {
+  text-align: center;
+}
+
+.ohsi-info {
+  margin: 0 40px;
+  padding: 10px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+
+  font-size: 150%;
+}
+
+.ohsi-info .ohsimark,
+.ohsi-info .hashtag {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.parents {
+  padding: 10px 40px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+
+  background-color: var(--cafe-carte-background);
+}
+
+.parents .mama,
+.parents .papa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 320px) {
+  .debut-date-chzzk {
+    align-items: center;
+  }
+
+  .detail,
+  .personal-details {
+    flex-direction: column;
+  }
+
+  .detail .info,
+  .personal-details,
+  .favorites-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ohsi-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 480px) {
+  .detail,
+  .personal-details {
+    flex-direction: column;
+  }
+
+  .detail .info,
+  .personal-details,
+  .favorites-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .detail,
+  .personal-details {
+    flex-direction: column;
+  }
+
+  .detail .info {
+    width: 100%;
+  }
+}

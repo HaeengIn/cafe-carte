@@ -1,0 +1,37 @@
+.fade-down,
+.fade-left,
+.fade-right {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-enabled .fade-down,
+html.js-enabled .fade-left,
+html.js-enabled .fade-right {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+html.js-enabled .fade-down {
+  transform: translateY(-50px);
+}
+
+html.js-enabled .fade-left {
+  transform: translateX(50px);
+}
+
+html.js-enabled .fade-right {
+  transform: translateX(-50px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-enabled .fade-down,
+  html.js-enabled .fade-left,
+  html.js-enabled .fade-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,316 @@
+@import url(/src/styles/variables.css);
+
+/* Base CSS for profile div */
+.profile {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.profile span.info {
+  margin: 40px 40px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 300%;
+}
+
+.profile span.info p {
+  margin: 0;
+}
+
+.profile span h1,
+.profile span h5 {
+  line-height: 1;
+  margin: 0;
+  height: auto;
+}
+
+.profile span p {
+  font-size: 50%;
+}
+
+.image-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.image-wrapper img {
+  max-width: 450px;
+  width: 100%;
+  height: auto;
+}
+
+/* Apply gradient mask to image only PC browser */
+@media (min-width: 769px) {
+  .image-wrapper img {
+    mask-image: linear-gradient(to right, transparent 0%, black 20%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%);
+  }
+}
+
+.profile span.debut-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.debut-date-chzzk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.profile span.debut-date a.chzzk {
+  text-decoration: none;
+  color: #00ffa3;
+  background-color: black;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.profile span.position {
+  font-size: 70%;
+
+  display: flex;
+  gap: 12px;
+}
+
+.info-detail {
+  display: flex;
+  width: fit-content;
+}
+
+details {
+  user-select: none;
+  -webkit-user-drag: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Base CSS for parents div */
+.parents .role {
+  font-size: 150%;
+}
+
+.parents a {
+  text-decoration: none;
+  color: var(--cafe-carte);
+}
+
+.parents .profile-image {
+  width: 70%;
+  display: flex;
+  justify-content: center;
+}
+
+.parents .profile-image img {
+  width: 240px;
+  height: 240px;
+  aspect-ratio: 1;
+  display: block;
+  object-fit: cover;
+  border-radius: 30%;
+}
+
+/* Base CSS for youtube div */
+.youtube {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.youtube-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+}
+
+.video {
+  width: 60%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 24px;
+}
+
+.more-videos {
+  display: flex;
+  justify-content: center;
+}
+
+.more-videos-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  padding: 20px;
+  border-radius: 16px;
+  border-style: none;
+
+  background-color: #ff0033;
+  color: #ffffff;
+
+  font-size: 110%;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -webkit-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+  -moz-transition: 0.5s cubic-bezier(0, 1, 1, 1);
+}
+
+.more-videos-button:hover {
+  transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+  -ms-transform: scale(1.2);
+
+  box-shadow: #ff0033 0 0 20px;
+}
+
+.more-videos-button:active {
+  transform: scale(0.9);
+  -webkit-transform: scale(0.9);
+  -ms-transform: scale(0.9);
+}
+
+.youtube-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 320px) and (max-width: 480px) {
+  .profile .info h1 {
+    font-size: 170%;
+  }
+
+  .debut-date-chzzk {
+    align-items: center;
+    gap: 4px;
+  }
+
+  .position {
+    display: flex;
+    justify-content: center;
+  }
+
+  .detail .info-detail {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .parents {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+}
+
+/* Mobile compatibility */
+@media (max-width: 768px) {
+  /* Base CSS for profile div */
+  .profile {
+    flex-direction: column;
+  }
+
+  .profile span.info {
+    margin: 20px;
+    font-size: 220%;
+    text-align: center;
+
+    justify-content: center;
+  }
+
+  .position {
+    display: flex;
+    justify-content: center;
+  }
+
+  .image-wrapper {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .image-wrapper .debut-date {
+    order: -1;
+    align-items: center !important;
+    text-align: center;
+  }
+
+  .image-wrapper .debut-date > span {
+    width: 100%;
+    text-align: center;
+  }
+
+  .image-wrapper img {
+    max-width: 100%;
+
+    /* Apply gradient mask to image */
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%);
+  }
+
+  /* Base CSS for detail div */
+  .detail-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail span.info {
+    margin: 10px 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Base CSS for parents div */
+  .parents {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .profile-image img {
+    width: min(70%, 250px);
+  }
+
+  .parents > div {
+    min-width: 0;
+  }
+
+  .parents a {
+    overflow-wrap: anywhere;
+  }
+
+  .youtube-title {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .video-container {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+
+  .video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+}

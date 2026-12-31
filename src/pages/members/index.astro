@@ -1,0 +1,39 @@
+---
+import OptimizedImage from "@/components/OptimizedImage.astro";
+import { imgBucketUrl, memberList } from "@/config.ts";
+import Layout from "@/layouts/Layout.astro";
+import "@styles/members/index.css";
+---
+
+<Layout
+  title="멤버 | 카페 카르테"
+  description="카페 카르테의 5명의 멤버에 대해 알아보세요."
+  url="https://cafe-carte.fans/members"
+>
+  <div class="background">
+    <div class="title fade-down">
+      <h1>멤버</h1>
+      <h3>카페 카르테에서 만날 수 있어요!</h3>
+    </div>
+    <div class="member-profiles">
+      {memberList.map((item) => (
+        <div
+          class={`member-profile ${item.eng} fade-down`}
+          data-member={item.eng}
+        >
+          <a href={`/members/${item.eng}`} data-astro-prefetch>
+            <OptimizedImage
+              src={`${imgBucketUrl}/${item.eng}/profile.avif`}
+              alt={`${item.kor} 프로필 이미지`}
+              width={179}
+              height={236}
+            />
+            <b>
+              <span class={item.eng}>{item.kor}</span>
+            </b>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>
